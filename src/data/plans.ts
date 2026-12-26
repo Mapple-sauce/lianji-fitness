@@ -117,7 +117,7 @@ export const PLANS: PlanTemplate[] = [
     equipment: 'gym',
     daysPerWeek: 3,
     recommendedWeekdays: [1, 3, 5],
-    description: '主流三分化：推日练胸、肩和三头，拉日练背、二头和肩后束，腿日练腿、臀和核心。每周三天，隔天休息。',
+    description: '主流三分化：推日练胸、肩和三头，拉日练背、二头和肩后束，腿日练腿、臀和腹部。每周三天，隔天休息。',
     days: [
       {
         id: 'ppl-push-a',

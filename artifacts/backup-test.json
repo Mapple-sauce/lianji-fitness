@@ -9,7 +9,7 @@
   },
   "workouts": [
     {
-      "id": "8d6a8588-724c-43bf-b42f-d3415cef0109",
+      "id": "23a49a4b-ad56-4d32-8058-dac18a9901fd",
       "date": "2026-12-26",
       "bodyParts": [
         "legs",
@@ -96,19 +96,19 @@
           ]
         }
       ],
-      "createdAt": "2026-12-26T14:09:22.260Z",
-      "updatedAt": "2026-12-26T14:09:24.928Z",
+      "createdAt": "2026-12-26T14:44:35.802Z",
+      "updatedAt": "2026-12-26T14:44:38.191Z",
       "planDayId": "beginner-fullbody-c"
     },
     {
-      "id": "86a357a7-38cf-499d-a4e5-3b507bede832",
+      "id": "64823d11-b04e-4165-bdb0-6d33ca7c9ced",
       "date": "2026-12-25",
       "bodyParts": [
         "chest"
       ],
       "exercises": [],
-      "createdAt": "2026-12-26T14:09:25.432Z",
-      "updatedAt": "2026-12-26T14:09:26.115Z"
+      "createdAt": "2026-12-26T14:44:38.715Z",
+      "updatedAt": "2026-12-26T14:44:41.279Z"
     }
   ],
   "activePlan": {
@@ -120,5 +120,5 @@
       "6": "beginner-fullbody-c"
     }
   },
-  "exportedAt": "2026-12-26T14:09:28.765Z"
+  "exportedAt": "2026-12-26T14:44:44.079Z"
 }

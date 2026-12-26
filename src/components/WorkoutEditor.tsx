@@ -291,6 +291,11 @@ export function WorkoutEditor({
                 )
               })}
             </div>
+            {draft.bodyParts.length === 1 && (
+              <p className="part-filter-hint">
+                已选「{BODY_PART_BY_ID[draft.bodyParts[0]].label}」：点「添加动作」会先显示这个部位的动作。
+              </p>
+            )}
           </section>
 
           <section className="editor-section" aria-labelledby="exercises-label">
@@ -549,6 +554,7 @@ export function WorkoutEditor({
         {pickerOpen && (
           <ExercisePicker
             addedIds={draft.exercises.map((entry) => entry.exerciseId)}
+            initialBodyPart={draft.bodyParts.length === 1 ? draft.bodyParts[0] : undefined}
             onPick={addExercise}
             onClose={() => setPickerOpen(false)}
           />

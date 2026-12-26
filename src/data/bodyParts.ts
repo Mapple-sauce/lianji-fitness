@@ -15,7 +15,7 @@ export const BODY_PARTS: BodyPartMeta[] = [
   { id: 'arms', label: '手臂', short: '臂', color: '#6D5AA6' },
   { id: 'legs', label: '腿', short: '腿', color: '#3D7B4E' },
   { id: 'glutes', label: '臀', short: '臀', color: '#B64F71' },
-  { id: 'core', label: '核心', short: '核', color: '#836234' },
+  { id: 'core', label: '腹', short: '腹', color: '#836234' },
   { id: 'cardio', label: '有氧', short: '氧', color: '#2C73AE' },
   { id: 'full_body', label: '全身', short: '全', color: '#5B6A5F' },
 ]

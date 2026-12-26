@@ -8,7 +8,7 @@
 
 | 检查 | 结果 | 证据 |
 |---|---|---|
-| 单元测试 `npm test` | 12 个测试文件、103 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿、自定义计划、进展计算、动作改名 |
+| 单元测试 `npm test` | 12 个测试文件、105 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿、自定义计划、进展计算、动作改名、扩充动作库 |
 | TypeScript + 生产构建 `npm run build` | 通过 | `dist/` 含 `index.html`、JS/CSS、字体、`manifest.webmanifest`、`sw.js`、3 个 PNG 图标 |
 | `scripts/e2e_flow.py` | PASS | [e2e-report.json](../screenshots/e2e-report.json) |
 | `scripts/e2e_secondary.py` | PASS | [secondary-report.json](../screenshots/secondary-report.json) |
@@ -16,6 +16,20 @@
 | `scripts/e2e_corrupt.py` | PASS | 损坏数据不静默覆盖，原文可下载，清空后回到引导 |
 | `scripts/e2e_v2.py` | PASS | 动作纪录/1RM 走势弹窗、自定义计划创建/启用/编辑/删除、带入训练、休息计时器 |
 | `scripts/e2e_v3.py` | PASS | 两套三分化计划、复制并编辑内置计划、月度日程、动作改名和改组数保存 |
+| `scripts/e2e_v4.py` | PASS | 月历优先布局、点日期→选胸→自动筛选胸部动作→坐姿推胸 30kg×4 组、桌面双栏月历 |
+
+## v4 追加验证（2026-12-26）
+
+- **月历优先**：日历页 DOM 顺序改为 页头 → 月历 → 选中日详情 → 今日建议 → 本月日程；390×844 手机首屏即可看到完整 42 格月历，卡片底部在首屏内（<844px）
+- **宽屏**：1440×1000 视口下，日历页 `app-shell` 宽度 ≥1000px，月历在左、选中日详情在右（左右不重叠），本月日程在右列下方；无横向溢出
+- **点日期记录**：选当前月 10 日 → 记录这次训练 → 部位 chips 含 胸 / 肩 / 腿 / 腹（核心的显示名改为「腹」）
+- **按部位筛选**：选「胸」→ 出现提示「已选「胸」…」→ 添加动作弹窗自动选中「胸」筛选，列表显示坐姿推胸、杠铃卧推等胸部动作，不显示杠铃深蹲
+- **30kg × 4 组**：搜索「推胸」→ 添加「坐姿推胸」→ 默认 3 组，点添加一组 → 4 组均填 30kg × 10 次 → 保存
+  - localStorage 确认：日期正确、`bodyParts: ['chest']`、`exerciseId: 'machine-chest-press'`、4 个 `{weightKg:30,reps:10}`
+  - 选中日详情显示「胸」「坐姿推胸」「30kg × 10…」；本月日程也显示该记录
+- **动作库**：从 56 增至 68 个；胸、肩、腿、腹各至少有 9 个动作。新增动作 ID/名称/所属部位有单测覆盖
+- **回归**：`npm test` 105 项 / 12 文件通过；`npm run build`；全部 7 个 E2E（flow/secondary/v2/v3/v4/corrupt/pwa）重跑 PASS
+- **截图**：[70-v4-month-first-mobile](../screenshots/70-v4-month-first-mobile.png)、[71-v4-chest-exercise-filter](../screenshots/71-v4-chest-exercise-filter.png)、[72-v4-desktop-month-workspace](../screenshots/72-v4-desktop-month-workspace.png)
 
 ## v3 追加验证（2026-12-26）
 

@@ -15,6 +15,8 @@ export const EXERCISES: Exercise[] = [
   { id: 'cable-fly', name: '绳索夹胸', primaryBodyPart: 'chest', equipment: 'machine', cue: '肘部微屈固定，双臂向胸前合拢。' },
   { id: 'pec-deck', name: '蝴蝶机夹胸', primaryBodyPart: 'chest', equipment: 'machine', cue: '肩胛贴住靠垫，用胸部力量夹合。' },
   { id: 'dips', name: '双杠臂屈伸', primaryBodyPart: 'chest', equipment: 'bodyweight', cue: '身体前倾更练胸，肩部不适时停止。' },
+  { id: 'machine-chest-press', name: '坐姿推胸', primaryBodyPart: 'chest', equipment: 'machine', cue: '把座椅调到把手与胸中束同高，肩胛后收；向前推至手臂接近伸直，再慢慢回放。' },
+  { id: 'dumbbell-fly', name: '哑铃飞鸟', primaryBodyPart: 'chest', equipment: 'dumbbell', cue: '仰卧，肘部微屈固定，哑铃沿弧线向两侧打开，再用胸部力量夹回。' },
 
   // 背
   { id: 'pull-up', name: '引体向上', primaryBodyPart: 'back', equipment: 'bodyweight', cue: '先沉肩再拉，胸口努力靠近横杠。' },
@@ -32,6 +34,9 @@ export const EXERCISES: Exercise[] = [
   { id: 'rear-delt-fly', name: '俯身反向飞鸟', primaryBodyPart: 'shoulders', equipment: 'dumbbell', cue: '俯身挺胸，双臂向两侧打开。' },
   { id: 'pike-push-up', name: '折刀俯卧撑', primaryBodyPart: 'shoulders', equipment: 'bodyweight', cue: '臀部抬高成倒 V 形，头顶向地面下落。' },
   { id: 'machine-shoulder-press', name: '器械肩推', primaryBodyPart: 'shoulders', equipment: 'machine', cue: '背部贴稳靠垫，沿轨道向上推。' },
+  { id: 'dumbbell-front-raise', name: '哑铃前平举', primaryBodyPart: 'shoulders', equipment: 'dumbbell', cue: '双手持哑铃在身前，手肘微屈，平举到肩高后控制下放。' },
+  { id: 'cable-lateral-raise', name: '绳索侧平举', primaryBodyPart: 'shoulders', equipment: 'machine', cue: '侧身站立，肘部微屈固定，手臂沿身体侧面抬到肩高。' },
+  { id: 'reverse-pec-deck', name: '反向蝴蝶机', primaryBodyPart: 'shoulders', equipment: 'machine', cue: '面朝靠垫，手握把手，用肩后束把双臂向两侧打开。' },
 
   // 腿
   { id: 'barbell-squat', name: '杠铃深蹲', primaryBodyPart: 'legs', equipment: 'barbell', cue: '双脚踩稳，膝盖朝脚尖方向，蹲到大腿接近平行。' },
@@ -44,6 +49,8 @@ export const EXERCISES: Exercise[] = [
   { id: 'leg-curl', name: '俯卧腿弯举', primaryBodyPart: 'legs', equipment: 'machine', cue: '髋部贴住垫子，只让小腿向上弯起。' },
   { id: 'leg-extension', name: '腿屈伸', primaryBodyPart: 'legs', equipment: 'machine', cue: '膝盖对准转轴，向前踢起，慢慢放下。' },
   { id: 'calf-raise', name: '站姿提踵', primaryBodyPart: 'legs', equipment: 'bodyweight', cue: '脚跟尽量抬高，在最高点停一下。' },
+  { id: 'hack-squat', name: '哈克深蹲', primaryBodyPart: 'legs', equipment: 'machine', cue: '背和髋贴稳靠垫，双脚踩实，屈膝下蹲到底部后推起。' },
+  { id: 'seated-leg-curl', name: '坐姿腿弯举', primaryBodyPart: 'legs', equipment: 'machine', cue: '大腿固定，脚踝勾住滚垫，把脚跟向臀部方向弯起。' },
 
   // 臀
   { id: 'barbell-romanian-deadlift', name: '杠铃罗马尼亚硬拉', primaryBodyPart: 'glutes', equipment: 'barbell', cue: '微屈膝，髋部向后推，杠铃贴着腿下放。' },
@@ -69,6 +76,11 @@ export const EXERCISES: Exercise[] = [
   { id: 'dead-bug', name: '死虫式', primaryBodyPart: 'core', equipment: 'bodyweight', cue: '腰背贴地，对侧手脚缓慢伸直放下。' },
   { id: 'cable-crunch', name: '绳索卷腹', primaryBodyPart: 'core', equipment: 'machine', cue: '跪姿，用腹部把绳索卷向膝盖。' },
   { id: 'mountain-climber', name: '登山跑', primaryBodyPart: 'core', equipment: 'bodyweight', cue: '手撑地，膝盖交替向胸部靠近，核心收紧。' },
+  { id: 'plank', name: '平板支撑', primaryBodyPart: 'core', equipment: 'bodyweight', cue: '前臂撑地，身体从头到脚保持一条直线；每组的保持秒数可填在次数栏。' },
+  { id: 'side-plank', name: '侧平板支撑', primaryBodyPart: 'core', equipment: 'bodyweight', cue: '侧卧前臂撑地，髋部抬起，身体保持一条直线；次数栏可填保持秒数。' },
+  { id: 'lying-leg-raise', name: '仰卧举腿', primaryBodyPart: 'core', equipment: 'bodyweight', cue: '仰卧，下背贴地，双腿并拢向上抬到接近垂直，再慢慢下放。' },
+  { id: 'reverse-crunch', name: '反向卷腹', primaryBodyPart: 'core', equipment: 'bodyweight', cue: '仰卧屈膝，用下腹把骨盆向胸口卷起，腰部保持发力。' },
+  { id: 'ab-wheel', name: '健腹轮', primaryBodyPart: 'core', equipment: 'other', cue: '双膝跪地握轮，从膝向前缓慢推出，再靠腹部收回，别塌腰。' },
 
   // 有氧 / 全身
   { id: 'jumping-jacks', name: '开合跳', primaryBodyPart: 'cardio', equipment: 'bodyweight', cue: '脚开合跳动，双手同步上举。' },

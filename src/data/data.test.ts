@@ -16,7 +16,7 @@ describe('body parts', () => {
   it('has exactly the nine design body parts with unique ids', () => {
     expect(BODY_PARTS).toHaveLength(9)
     expect(new Set(BODY_PART_IDS).size).toBe(9)
-    expect(BODY_PARTS.map((p) => p.label)).toEqual(['胸', '背', '肩', '手臂', '腿', '臀', '核心', '有氧', '全身'])
+    expect(BODY_PARTS.map((p) => p.label)).toEqual(['胸', '背', '肩', '手臂', '腿', '臀', '腹', '有氧', '全身'])
     expect(CORE_PARTS).toEqual(['chest', 'back', 'shoulders', 'arms', 'legs', 'glutes', 'core'])
   })
 })
@@ -36,6 +36,32 @@ describe('exercise library', () => {
   it('covers every body part with at least one exercise', () => {
     for (const part of BODY_PART_IDS) {
       expect(EXERCISES.some((e) => e.primaryBodyPart === part)).toBe(true)
+    }
+  })
+
+  it('includes the common gym options collected for chest, shoulders, legs and abs', () => {
+    const expected = [
+      ['machine-chest-press', '坐姿推胸', 'chest'],
+      ['dumbbell-fly', '哑铃飞鸟', 'chest'],
+      ['dumbbell-front-raise', '哑铃前平举', 'shoulders'],
+      ['cable-lateral-raise', '绳索侧平举', 'shoulders'],
+      ['reverse-pec-deck', '反向蝴蝶机', 'shoulders'],
+      ['hack-squat', '哈克深蹲', 'legs'],
+      ['seated-leg-curl', '坐姿腿弯举', 'legs'],
+      ['plank', '平板支撑', 'core'],
+      ['lying-leg-raise', '仰卧举腿', 'core'],
+      ['reverse-crunch', '反向卷腹', 'core'],
+      ['side-plank', '侧平板支撑', 'core'],
+      ['ab-wheel', '健腹轮', 'core'],
+    ] as const
+    for (const [id, name, part] of expected) {
+      expect(EXERCISE_BY_ID[id], id).toMatchObject({ name, primaryBodyPart: part })
+    }
+  })
+
+  it('has a useful number of choices for the four main parts the user asked about', () => {
+    for (const part of ['chest', 'shoulders', 'legs', 'core'] as const) {
+      expect(EXERCISES.filter((exercise) => exercise.primaryBodyPart === part).length, part).toBeGreaterThanOrEqual(9)
     }
   })
 })

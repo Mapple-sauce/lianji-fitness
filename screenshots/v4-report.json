@@ -1,0 +1,25 @@
+{
+  "steps": [
+    "seeded empty state; today=2026-12-26; target date=2026-12-10",
+    "screenshot: 70-v4-month-first-mobile",
+    "month calendar is now the first main card and the whole grid fits in the first 390x844 screen",
+    "screenshot: 71-v4-chest-exercise-filter",
+    "chest filter automatically limits the picker to chest exercises; 坐姿推胸 is available",
+    "saved 坐姿推胸 at 30kg x 10 reps x 4 sets under body part chest",
+    "selected-day detail and monthly agenda both show the new chest workout",
+    "screenshot: 72-v4-desktop-month-workspace",
+    "desktop shows a wide month workspace: month calendar left, selected-day details right"
+  ],
+  "overflow": {
+    "month-first-mobile": {
+      "sw": 390,
+      "iw": 390
+    },
+    "month-first-desktop": {
+      "sw": 1440,
+      "iw": 1440
+    }
+  },
+  "ok": true,
+  "errors": []
+}

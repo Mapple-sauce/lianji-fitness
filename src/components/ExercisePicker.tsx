@@ -8,15 +8,17 @@ import { Modal } from './Modal'
 
 export function ExercisePicker({
   addedIds,
+  initialBodyPart,
   onPick,
   onClose,
 }: {
   addedIds: string[]
+  initialBodyPart?: BodyPart
   onPick: (exerciseId: string) => void
   onClose: () => void
 }) {
   const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState<'all' | BodyPart>('all')
+  const [filter, setFilter] = useState<'all' | BodyPart>(initialBodyPart ?? 'all')
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase()

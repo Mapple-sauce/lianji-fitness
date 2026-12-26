@@ -117,58 +117,11 @@ export function CalendarScreen({
         </div>
       </header>
 
-      <section className={`today-card kind-${suggestion.kind}`} aria-label="今日建议">
-        <span className="today-watermark" aria-hidden="true">
-          {String(todayDate.getDate()).padStart(2, '0')}
-        </span>
-        <div className="today-card-top">
-          <span className="eyebrow">TODAY&apos;S NOTE</span>
-          <span className="today-spark" aria-hidden="true">
-            <Icon name="spark" size={18} />
-          </span>
-        </div>
-        <h2 className="today-title">{suggestion.title}</h2>
-        <p className="today-detail">{suggestion.detail}</p>
-
-        {suggestion.kind === 'plan' && !suggestion.done && (
-          <button
-            className="today-cta"
-            type="button"
-            onClick={() => onCreate(today, { planId: suggestion.planId, planDayId: suggestion.planDayId })}
-          >
-            开始今日训练 <Icon name="arrowRight" size={16} />
-          </button>
-        )}
-        {suggestion.kind === 'plan' && suggestion.done && (
-          <div className="today-done">
-            <span>
-              <Icon name="check" size={15} /> 今日已完成
-            </span>
-            {todayWorkouts.length > 0 && (
-              <button type="button" className="today-done-link" onClick={() => onEdit(todayWorkouts[0])}>
-                查看记录
-              </button>
-            )}
-          </div>
-        )}
-        {suggestion.kind === 'gap' && (
-          <button className="today-cta" type="button" onClick={() => onCreate(today, { bodyPart: suggestion.bodyPart })}>
-            去记录 <Icon name="arrowRight" size={16} />
-          </button>
-        )}
-        {suggestion.kind === 'rest' && (
-          <button className="today-cta today-cta-soft" type="button" onClick={() => onTab('plans')}>
-            看看我的计划 <Icon name="arrowRight" size={16} />
-          </button>
-        )}
-        {suggestion.kind === 'empty' && (
-          <button className="today-cta" type="button" onClick={() => onTab('plans')}>
-            去选一套计划 <Icon name="arrowRight" size={16} />
-          </button>
-        )}
-      </section>
-
       <section className="card calendar-card" aria-label="月历">
+        <div className="calendar-kicker">
+          <span className="eyebrow">MONTH VIEW / 月历</span>
+          <span className="calendar-kicker-note">点日期，记录当天</span>
+        </div>
         <div className="calendar-head">
           <button type="button" className="month-arrow" aria-label="上个月" onClick={() => shiftMonth(-1)}>
             <Icon name="chevronLeft" size={20} />
@@ -402,6 +355,57 @@ export function CalendarScreen({
               再记一次训练 <Icon name="plus" size={17} />
             </button>
           </div>
+        )}
+      </section>
+
+      <section className={`today-card kind-${suggestion.kind}`} aria-label="今日建议">
+        <span className="today-watermark" aria-hidden="true">
+          {String(todayDate.getDate()).padStart(2, '0')}
+        </span>
+        <div className="today-card-top">
+          <span className="eyebrow">TODAY&apos;S NOTE</span>
+          <span className="today-spark" aria-hidden="true">
+            <Icon name="spark" size={18} />
+          </span>
+        </div>
+        <h2 className="today-title">{suggestion.title}</h2>
+        <p className="today-detail">{suggestion.detail}</p>
+
+        {suggestion.kind === 'plan' && !suggestion.done && (
+          <button
+            className="today-cta"
+            type="button"
+            onClick={() => onCreate(today, { planId: suggestion.planId, planDayId: suggestion.planDayId })}
+          >
+            开始今日训练 <Icon name="arrowRight" size={16} />
+          </button>
+        )}
+        {suggestion.kind === 'plan' && suggestion.done && (
+          <div className="today-done">
+            <span>
+              <Icon name="check" size={15} /> 今日已完成
+            </span>
+            {todayWorkouts.length > 0 && (
+              <button type="button" className="today-done-link" onClick={() => onEdit(todayWorkouts[0])}>
+                查看记录
+              </button>
+            )}
+          </div>
+        )}
+        {suggestion.kind === 'gap' && (
+          <button className="today-cta" type="button" onClick={() => onCreate(today, { bodyPart: suggestion.bodyPart })}>
+            去记录 <Icon name="arrowRight" size={16} />
+          </button>
+        )}
+        {suggestion.kind === 'rest' && (
+          <button className="today-cta today-cta-soft" type="button" onClick={() => onTab('plans')}>
+            看看我的计划 <Icon name="arrowRight" size={16} />
+          </button>
+        )}
+        {suggestion.kind === 'empty' && (
+          <button className="today-cta" type="button" onClick={() => onTab('plans')}>
+            去选一套计划 <Icon name="arrowRight" size={16} />
+          </button>
         )}
       </section>
 
