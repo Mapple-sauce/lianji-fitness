@@ -3684,3 +3684,255 @@ textarea:focus-visible {
 .progress-footnote {
   margin-top: 4px;
 }
+
+/* ---------- v3: editable exercise name + monthly agenda ---------- */
+
+.exercise-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.exercise-rename-btn {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.exercise-rename-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.exercise-name-input {
+  width: 210px;
+  max-width: 58vw;
+  min-width: 0;
+  padding: 2px 5px;
+  margin: 0 -4px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  outline: none;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.selected-day {
+  scroll-margin-top: 12px;
+}
+
+.day-prompt-parts {
+  margin: 8px 0 2px;
+}
+
+.month-agenda {
+  margin-top: 18px;
+}
+
+.agenda-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.agenda-toggle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.agenda-toggle-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.agenda-toggle-sub {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.agenda-toggle-action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent-deep);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.agenda-toggle-icon {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.agenda-toggle.is-open .agenda-toggle-icon {
+  transform: rotate(90deg);
+}
+
+.agenda-empty {
+  margin-top: 9px;
+  padding: 14px 15px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.agenda-day {
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.agenda-day.is-planned {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.agenda-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+}
+
+.agenda-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.agenda-date-day {
+  flex: 0 0 auto;
+  width: 40px;
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+.agenda-day.is-planned .agenda-date-day {
+  color: var(--muted);
+}
+
+.agenda-date-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.agenda-date-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.agenda-date-sub {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.agenda-status {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.agenda-status.is-recorded {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--card);
+}
+
+.agenda-parts {
+  margin: 10px 0 8px;
+}
+
+.agenda-exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.agenda-exercise-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+
+.agenda-exercise-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.agenda-exercise-part {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--part-color) 15%, var(--card));
+  color: var(--part-color);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.agenda-exercise-detail {
+  flex: 0 1 auto;
+  margin-left: auto;
+  color: var(--muted);
+  font-family: var(--font-num);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.agenda-body-only {
+  color: var(--muted);
+  font-size: 11.5px;
+}

@@ -3,6 +3,7 @@ import type { PlanExercise, PlanTemplate } from '../types'
 import {
   computeFocusBodyParts,
   createEmptyCustomPlanDraft,
+  duplicatePlanForEditing,
   finalizeCustomPlanDraft,
   planToCustomDraft,
   validateCustomPlanDraft,
@@ -94,5 +95,16 @@ describe('custom plan draft helpers', () => {
     const plan = finalizeCustomPlanDraft(validDraft()) as PlanTemplate
     plan.days[0].focusBodyParts = ['legs']
     expect(validateCustomPlanTemplate(plan).join(' ')).toMatch(/部位重点/)
+  })
+
+  it('duplicates a plan for editing with fresh custom and day ids', () => {
+    const source = finalizeCustomPlanDraft(validDraft())
+    const copy = duplicatePlanForEditing(source)
+    expect(copy.id).not.toBe(source.id)
+    expect(copy.id).toMatch(/^custom-/)
+    expect(copy.name).toContain('副本')
+    expect(copy.days.map((d) => d.id)).not.toEqual(source.days.map((d) => d.id))
+    expect(copy.days[0].focusBodyParts).toEqual(source.days[0].focusBodyParts)
+    expect(validateCustomPlanTemplate(copy)).toEqual([])
   })
 })

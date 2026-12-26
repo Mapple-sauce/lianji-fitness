@@ -1,0 +1,32 @@
+{
+  "steps": [
+    "seeded profile, no plans or workouts; today=2026-12-26",
+    "both gym three-split plans are listed; the chest-back/shoulders-arms/legs template is complete",
+    "screenshot: 60-v3-duplicate-plan-editor",
+    "duplicated built-in plan edits cleanly: renamed day, removed/added exercise, changed sets/reps",
+    "custom three-split active; today maps to 腿日",
+    "screenshot: 61-v3-month-agenda",
+    "monthly agenda lists 2 planned day(s) with plan, day, actions, sets and parts",
+    "screenshot: 62-v3-renamed-exercise-editor",
+    "workout saved with an edited exercise name, weight/reps and one added set",
+    "screenshot: 63-v3-recorded-agenda",
+    "calendar day card and monthly agenda both show the renamed exercise and recorded sets",
+    "renamed exercise persists after reload"
+  ],
+  "overflow": {
+    "custom-plan-editor-v3": {
+      "sw": 390,
+      "iw": 390
+    },
+    "month-agenda": {
+      "sw": 390,
+      "iw": 390
+    },
+    "workout-editor-renamed": {
+      "sw": 390,
+      "iw": 390
+    }
+  },
+  "ok": true,
+  "errors": []
+}

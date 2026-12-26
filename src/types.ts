@@ -29,6 +29,8 @@ export interface WorkoutSet {
 export interface WorkoutExercise {
   exerciseId: string
   sets: WorkoutSet[]
+  /** Optional name shown for this particular log; the library name remains the identity. */
+  displayName?: string
 }
 
 export interface Workout {

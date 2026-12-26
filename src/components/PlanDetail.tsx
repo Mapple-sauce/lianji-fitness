@@ -14,6 +14,7 @@ export function PlanDetail({
   onActivateClick,
   onEdit,
   onDelete,
+  onDuplicate,
 }: {
   plan: PlanTemplate
   isActive: boolean
@@ -23,6 +24,7 @@ export function PlanDetail({
   onActivateClick: () => void
   onEdit?: () => void
   onDelete?: () => void
+  onDuplicate?: () => void
 }) {
   return (
     <div className="plan-detail page-page">
@@ -45,16 +47,21 @@ export function PlanDetail({
             </span>
           )}
         </div>
-        {isCustom && (
+        {(isCustom || onDuplicate) && (
           <div className="custom-plan-tools">
-            {onEdit && (
+            {isCustom && onEdit && (
               <button type="button" className="btn btn-secondary btn-sm" onClick={onEdit}>
                 <Icon name="edit" size={15} /> 编辑计划
               </button>
             )}
-            {onDelete && (
+            {isCustom && onDelete && (
               <button type="button" className="btn btn-danger-ghost btn-sm" onClick={onDelete}>
                 <Icon name="trash" size={15} /> 删除计划
+              </button>
+            )}
+            {!isCustom && onDuplicate && (
+              <button type="button" className="btn btn-secondary btn-sm" onClick={onDuplicate}>
+                <Icon name="edit" size={15} /> 复制并编辑这份计划
               </button>
             )}
           </div>

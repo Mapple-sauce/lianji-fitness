@@ -60,6 +60,7 @@ export function WorkoutEditor({
   const [draft, setDraft] = useState<Workout>(initial)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [renamingId, setRenamingId] = useState<string | null>(null)
   const [restEndsAt, setRestEndsAt] = useState<number | null>(null)
   const [nowMs, setNowMs] = useState(() => Date.now())
   const [restMessage, setRestMessage] = useState<string | null>(null)
@@ -164,6 +165,7 @@ export function WorkoutEditor({
       ...prev,
       bodyParts: [...last.bodyParts],
       exercises: last.exercises.map((entry) => ({
+        ...(entry.displayName !== undefined ? { displayName: entry.displayName } : {}),
         exerciseId: entry.exerciseId,
         sets: cloneSets(entry.sets),
       })),
@@ -184,6 +186,31 @@ export function WorkoutEditor({
 
   function remove() {
     if (window.confirm('确定删除这次训练吗？这一步不能撤销。')) onDelete(draft.id)
+  }
+
+  function setExerciseDisplayName(exIndex: number, value: string) {
+    setDraft((previous) => ({
+      ...previous,
+      exercises: previous.exercises.map((exercise, index) =>
+        index === exIndex ? { ...exercise, displayName: value } : exercise,
+      ),
+    }))
+  }
+
+  function finishRenaming(exIndex: number) {
+    setRenamingId(null)
+    setDraft((previous) => ({
+      ...previous,
+      exercises: previous.exercises.map((exercise, index) => {
+        if (index !== exIndex || exercise.displayName === undefined) return exercise
+        const trimmed = exercise.displayName.trim()
+        if (trimmed.length === 0) {
+          const { displayName: _removed, ...rest } = exercise
+          return rest
+        }
+        return trimmed === exercise.displayName ? exercise : { ...exercise, displayName: trimmed }
+      }),
+    }))
   }
 
   const restSeconds = restEndsAt === null ? 0 : Math.max(0, Math.ceil((restEndsAt - nowMs) / 1000))
@@ -301,7 +328,40 @@ export function WorkoutEditor({
                           {part.short}
                         </span>
                         <div>
-                          <h3 className="exercise-name">{exercise.name}</h3>
+                          <div className="exercise-name-row">
+                            {renamingId === entry.exerciseId ? (
+                              <input
+                                className="exercise-name-input"
+                                type="text"
+                                maxLength={40}
+                                autoFocus
+                                value={entry.displayName ?? exercise.name}
+                                aria-label={`编辑${exercise.name}的动作名字`}
+                                onChange={(event) => setExerciseDisplayName(exIndex, event.target.value)}
+                                onBlur={() => finishRenaming(exIndex)}
+                                onKeyDown={(event) => {
+                                  if (event.key === 'Enter') event.currentTarget.blur()
+                                  if (event.key === 'Escape') {
+                                    setExerciseDisplayName(exIndex, exercise.name)
+                                    event.currentTarget.blur()
+                                  }
+                                }}
+                              />
+                            ) : (
+                              <>
+                                <h3 className="exercise-name">{entry.displayName?.trim() || exercise.name}</h3>
+                                <button
+                                  type="button"
+                                  className="exercise-rename-btn"
+                                  aria-label={`编辑${exercise.name}的动作名字`}
+                                  title="只改这次训练里显示的名字，不影响动作库"
+                                  onClick={() => setRenamingId(entry.exerciseId)}
+                                >
+                                  改名
+                                </button>
+                              </>
+                            )}
+                          </div>
                           <p className="exercise-sub">
                             {last
                               ? `上次：${lastPerformanceSummary(last.sets)}`

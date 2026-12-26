@@ -203,7 +203,7 @@ export function MeScreen({
         <div className="settings-card-head">
           <div>
             <p className="eyebrow">04 / 关于</p>
-            <h2 className="section-title">练记 · 版本 1.1</h2>
+            <h2 className="section-title">练记 · 版本 1.2</h2>
           </div>
         </div>
         <p className="settings-copy">

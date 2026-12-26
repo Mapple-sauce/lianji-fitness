@@ -115,6 +115,19 @@ export function finalizeCustomPlanDraft(draft: CustomPlanDraft): PlanTemplate {
   }
 }
 
+/** Make a fresh, editable custom copy of any plan (built-in or custom). */
+export function duplicatePlanForEditing(plan: PlanTemplate): PlanTemplate {
+  const draft = planToCustomDraft(plan)
+  draft.id = undefined
+  draft.name = `${plan.name} · 副本`.slice(0, 40)
+  draft.days = draft.days.map((day) => ({
+    ...day,
+    id: `custom-day-${newId()}`,
+    exercises: day.exercises.map((target) => ({ ...target })),
+  }))
+  return finalizeCustomPlanDraft(draft)
+}
+
 /** Used by storage validation for imported/saved custom plans. */
 export function validateCustomPlanTemplate(plan: PlanTemplate): string[] {
   const errors = validateCustomPlanDraft(plan)

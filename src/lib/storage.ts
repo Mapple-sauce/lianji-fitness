@@ -92,9 +92,15 @@ function validateWorkoutExercise(value: unknown): WorkoutExercise {
     fail('动作记录中有不存在的动作')
   }
   if (!Array.isArray(value.sets) || value.sets.length === 0) fail('每个动作至少需要一组')
+  if (value.displayName !== undefined) {
+    if (typeof value.displayName !== 'string' || value.displayName.length > 40) {
+      fail('动作名字必须是不超过 40 个字的文字')
+    }
+  }
   return {
     exerciseId: value.exerciseId,
     sets: value.sets.map((set, index) => validateSet(set, index)),
+    ...(value.displayName !== undefined ? { displayName: value.displayName } : {}),
   }
 }
 

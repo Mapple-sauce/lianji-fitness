@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { PlanTemplate, Profile } from '../types'
 import { DEFAULT_PROFILE, EQUIPMENT_LABEL } from '../data/options'
-import { PLAN_BY_ID } from '../data/plans'
+import { PLANS, PLAN_BY_ID } from '../data/plans'
 import { recommendPlan } from '../lib/recommend'
 import { ProfileFields } from '../components/ProfileFields'
 import { WeekdaySelect } from '../components/WeekdaySelect'
@@ -151,7 +151,7 @@ export function Onboarding({
             <em>再给建议。</em>
           </h1>
           <p className="onboarding-lead">
-            回答 4 个问题，我从 5 套计划里挑一套适合你的。之后都可以在「我的」里修改。
+            回答 4 个问题，我从 {PLANS.length} 套计划里挑一套适合你的。之后都可以在「我的」里修改。
           </p>
 
           <ProfileFields value={profile} onChange={setProfile} />

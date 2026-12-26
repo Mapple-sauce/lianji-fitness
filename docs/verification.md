@@ -8,13 +8,31 @@
 
 | 检查 | 结果 | 证据 |
 |---|---|---|
-| 单元测试 `npm test` | 10 个测试文件、98 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿、自定义计划、进展计算 |
+| 单元测试 `npm test` | 12 个测试文件、103 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿、自定义计划、进展计算、动作改名 |
 | TypeScript + 生产构建 `npm run build` | 通过 | `dist/` 含 `index.html`、JS/CSS、字体、`manifest.webmanifest`、`sw.js`、3 个 PNG 图标 |
 | `scripts/e2e_flow.py` | PASS | [e2e-report.json](../screenshots/e2e-report.json) |
 | `scripts/e2e_secondary.py` | PASS | [secondary-report.json](../screenshots/secondary-report.json) |
 | `scripts/e2e_pwa.py`（生产预览） | PASS | 支持 offline reload；见下方说明和报告 |
 | `scripts/e2e_corrupt.py` | PASS | 损坏数据不静默覆盖，原文可下载，清空后回到引导 |
 | `scripts/e2e_v2.py` | PASS | 动作纪录/1RM 走势弹窗、自定义计划创建/启用/编辑/删除、带入训练、休息计时器 |
+| `scripts/e2e_v3.py` | PASS | 两套三分化计划、复制并编辑内置计划、月度日程、动作改名和改组数保存 |
+
+## v3 追加验证（2026-12-26）
+
+- **三分化计划**：内置计划从 5 套增至 6 套，新增「三分化 · 胸背 / 肩臂 / 腿」；原「推拉腿」更名为「三分化 · 推/拉/腿」
+  - 新计划 3 天：胸背日（胸/背 6 个动作）、肩臂日（肩/臂 6 个动作）、腿日（腿/臀/核心 6 个动作），每天 4 组主项 + 3 组辅助
+- **复制并编辑**：打开内置「三分化 · 胸背 / 肩臂 / 腿」→ 点「复制并编辑这份计划」→ 复制的计划有独立 id，不覆盖内置模板
+  - 改计划名为「我的三分化」→ 训练日 1 改名「胸背日·强化」→ 移除「直臂下压」→ 添加「引体向上」→ 杠铃卧推改 5 组、次数上限 8 → 保存
+  - 检查保存后的自定义计划：动作、组数、次数和部位重点（胸/背）均正确
+- **启用与日历**：默认选周一/三/五 → 改选包含今天 → 当前计划卡片显示「我的三分化」→ 今日建议为「今日计划」→ 日历选中日显示「腿日」及 6 个计划动作、目标组数次数、部位标签
+- **月度日程**：点开「本月日程」→ 按当前月份列出所有有记录或计划安排的日期 → 每条显示日期、状态（计划/已记录）、计划名和训练日、部位标签、每个动作名及组数/次数
+  - 截图：[61-v3-month-agenda](../screenshots/61-v3-month-agenda.png)
+- **动作改名**：打开计划带入的训练 → 第一个动作「杠铃深蹲」→ 点「改名」→ 输入「深蹲（主力）」→ 第一组填 60kg×5 → 添加一组（4→5 组）→ 保存
+  - 日历当天卡片、本月日程都显示「深蹲（主力）」和新的组数/重量；刷新后仍显示改名
+  - localStorage 的 workout exercise 有 `displayName: '深蹲（主力）'`，`sets.length` 增加 1，identity 仍是 `barbell-squat`
+  - 截图：[62-v3-renamed-exercise-editor](../screenshots/62-v3-renamed-exercise-editor.png)、[63-v3-recorded-agenda](../screenshots/63-v3-recorded-agenda.png)
+- **回归**：`npm test` 全绿（103 项 / 12 文件）；`npm run build`；`e2e_flow.py`、`e2e_secondary.py`、`e2e_v2.py`、`e2e_v3.py`、`e2e_corrupt.py`、`e2e_pwa.py` 全部 PASS
+- **新增单测**：复制计划生成新 id/训练日 id；displayName 的存储校验（可缺省、≤40 字、必须是字符串）；workout draft 复制保留 displayName
 
 ## v2 追加验证（2026-12-26）
 

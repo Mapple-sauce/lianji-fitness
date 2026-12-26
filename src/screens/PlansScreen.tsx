@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { AppState, PlanTemplate } from '../types'
-import { getPlanDay } from '../data/plans'
+import { PLANS, getPlanDay } from '../data/plans'
 import { EQUIPMENT_LABEL } from '../data/options'
 import { weekdayLabel } from '../lib/date'
 import { getAllPlans, getPlanTemplateOf, isBuiltInPlan } from '../lib/planCatalog'
+import { duplicatePlanForEditing } from '../lib/customPlan'
 import { WEEKDAY_PICKER_ORDER, recommendPlan } from '../lib/recommend'
 import { getWeekProgress } from '../lib/stats'
 import { Icon } from '../components/Icon'
@@ -12,7 +13,7 @@ import { WeekdayPickerDialog } from '../components/WeekdayPicker'
 import { CustomPlanEditor } from '../components/CustomPlanEditor'
 
 type Activation = { planId: string; initialWeekdays?: number[] }
-type CustomEditorState = { planId: string | null }
+type CustomEditorState = { planId: string | null; initialPlan?: PlanTemplate }
 
 export function PlansScreen({
   state,
@@ -45,9 +46,13 @@ export function PlansScreen({
 
   const selectedPlan = selectedPlanId ? getPlanTemplateOf(state, selectedPlanId) : undefined
   const activationPlan = activation ? getPlanTemplateOf(state, activation.planId) : undefined
-  const editingPlan =
-    customEditor && customEditor.planId ? getPlanTemplateOf(state, customEditor.planId) : undefined
+  const editingPlan = customEditor
+    ? customEditor.planId
+      ? getPlanTemplateOf(state, customEditor.planId)
+      : customEditor.initialPlan
+    : undefined
   const customCount = state.customPlans?.length ?? 0
+  const builtInCount = PLANS.length
   const customIds = new Set((state.customPlans ?? []).map((plan) => plan.id))
 
   const activeSchedule =
@@ -112,6 +117,11 @@ export function PlansScreen({
       onActivateClick={() => openActivation(selectedPlan.id)}
       onEdit={() => setCustomEditor({ planId: selectedPlan.id })}
       onDelete={() => askDeleteCustomPlan(selectedPlan)}
+      onDuplicate={
+        isBuiltInPlan(selectedPlan.id)
+          ? () => setCustomEditor({ planId: null, initialPlan: duplicatePlanForEditing(selectedPlan) })
+          : undefined
+      }
     />
   ) : (
     <div className="page-page plans-page">
@@ -168,7 +178,7 @@ export function PlansScreen({
         <section className="card plan-prompt" aria-label="完善个人情况">
           <p className="eyebrow">PLAN SUGGESTION</p>
           <h2 className="plan-prompt-title">先让我认识你</h2>
-          <p className="plan-prompt-copy">回答 4 个问题，我就能从 5 套计划里，推荐一套更适合你的。</p>
+          <p className="plan-prompt-copy">回答 4 个问题，我就能从 {builtInCount} 套内置计划里，推荐一套更适合你的。</p>
           <button className="btn btn-primary btn-block" type="button" onClick={onGoMe}>
             去「我的」设置个人情况 <Icon name="arrowRight" size={17} />
           </button>
@@ -200,7 +210,7 @@ export function PlansScreen({
         <div className="section-title-row">
           <h2 className="section-title">全部计划</h2>
           <span className="field-note">
-            5 套基础{customCount > 0 ? ` · ${customCount} 套自定义` : ''}
+            {builtInCount} 套基础{customCount > 0 ? ` · ${customCount} 套自定义` : ''}
           </span>
         </div>
         <div className="plan-list">
@@ -259,7 +269,7 @@ export function PlansScreen({
       )}
       {customEditor && (
         <CustomPlanEditor
-          key={customEditor.planId ?? 'new-custom-plan'}
+          key={customEditor.planId ?? editingPlan?.id ?? 'new-custom-plan'}
           initial={editingPlan}
           onSave={saveCustomPlan}
           onCancel={() => setCustomEditor(null)}

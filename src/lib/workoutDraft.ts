@@ -32,7 +32,7 @@ export function draftFromWorkout(workout: Workout): Workout {
     ...workout,
     bodyParts: [...workout.bodyParts],
     exercises: workout.exercises.map((exercise) => ({
-      exerciseId: exercise.exerciseId,
+      ...exercise,
       sets: exercise.sets.map((set) => ({ weightKg: set.weightKg, reps: set.reps })),
     })),
   }
@@ -126,6 +126,9 @@ export function validateWorkoutDraft(draft: Workout, today: string): string[] {
 
   for (const entry of draft.exercises) {
     if (!EXERCISE_BY_ID[entry.exerciseId]) errors.push('动作记录中有不存在的动作')
+    if (entry.displayName !== undefined && (typeof entry.displayName !== 'string' || entry.displayName.length > 40)) {
+      errors.push('动作名字必须是不超过 40 个字的文字')
+    }
     if (entry.sets.length === 0) errors.push('每个动作至少需要一组')
     for (const [index, set] of entry.sets.entries()) {
       if (!Number.isInteger(set.reps) || set.reps < 1 || set.reps > 1000) {

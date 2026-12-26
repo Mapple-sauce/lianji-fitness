@@ -7,6 +7,7 @@ const EXPECTED_PLAN_IDS = [
   'beginner-fullbody',
   'upper-lower',
   'push-pull-legs',
+  'three-split',
   'home-dumbbell',
   'bodyweight-basic',
 ]
@@ -40,10 +41,10 @@ describe('exercise library', () => {
 })
 
 describe('plan templates', () => {
-  it('has exactly the five design templates', () => {
-    expect(PLANS).toHaveLength(5)
+  it('has exactly the design templates', () => {
+    expect(PLANS).toHaveLength(6)
     expect(PLANS.map((p) => p.id)).toEqual(EXPECTED_PLAN_IDS)
-    expect(new Set(PLANS.map((p) => p.name)).size).toBe(5)
+    expect(new Set(PLANS.map((p) => p.name)).size).toBe(6)
     for (const plan of PLANS) expect(PLAN_BY_ID[plan.id]).toBe(plan)
   })
 

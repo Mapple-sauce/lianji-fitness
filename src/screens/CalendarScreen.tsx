@@ -53,6 +53,7 @@ export function CalendarScreen({
 }) {
   const [anchor, setAnchor] = useState(today)
   const [selectedDate, setSelectedDate] = useState(today)
+  const [agendaOpen, setAgendaOpen] = useState(false)
 
   const grid = useMemo(() => monthGrid(anchor), [anchor])
   const byDate = useMemo(() => {
@@ -73,6 +74,13 @@ export function CalendarScreen({
   const anchorStart = startOfMonth(anchor)
   const anchorEnd = endOfMonth(anchor)
   const todayDate = parseDateKey(today)
+  const agendaDates = grid.filter(
+    (dateKey) =>
+      dateKey >= anchorStart &&
+      dateKey <= anchorEnd &&
+      ((byDate.get(dateKey)?.length ?? 0) > 0 ||
+        getPlanDayForDate(state.activePlan, dateKey, state.customPlans) !== null),
+  )
 
   function shiftMonth(delta: number) {
     const d = parseDateKey(anchor)
@@ -89,6 +97,13 @@ export function CalendarScreen({
   function selectDay(dateKey: string) {
     setSelectedDate(dateKey)
     if (dateKey < anchorStart || dateKey > anchorEnd) setAnchor(dateKey)
+  }
+
+  function openAgendaDay(dateKey: string) {
+    selectDay(dateKey)
+    window.requestAnimationFrame(() => {
+      document.getElementById('selected-day')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
   }
 
   return (
@@ -234,7 +249,7 @@ export function CalendarScreen({
         </div>
       </section>
 
-      <section className="selected-day" aria-label="选中日期详情">
+      <section className="selected-day" id="selected-day" aria-label="选中日期详情">
         <div className="selected-day-head">
           <div>
             <p className="eyebrow">{selectedDate === today ? 'TODAY' : isFuture ? 'UPCOMING' : 'SELECTED DAY'}</p>
@@ -268,7 +283,9 @@ export function CalendarScreen({
                       const exercise = EXERCISE_BY_ID[logged.exerciseId]
                       return (
                         <li key={`${workout.id}-${logged.exerciseId}-${index}`}>
-                          <span className="workout-ex-name">{exercise?.name ?? '未知动作'}</span>
+                          <span className="workout-ex-name">
+                            {logged.displayName?.trim() || exercise?.name || '未知动作'}
+                          </span>
                           <span className="workout-ex-sum">{lastPerformanceSummary(logged.sets)}</span>
                         </li>
                       )
@@ -296,7 +313,13 @@ export function CalendarScreen({
           <div className="day-prompt day-prompt-future">
             <p>这一天还没到。可以先看看计划安排，到当天再来记录。</p>
             {selectedPlan ? (
-              <ul className="plan-preview-list">
+              <>
+                <div className="part-tag-row day-prompt-parts">
+                  {selectedPlan.day.focusBodyParts.map((partId) => (
+                    <PartTag key={partId} partId={partId} />
+                  ))}
+                </div>
+                <ul className="plan-preview-list">
                 {selectedPlan.day.exercises.map((target) => (
                   <li key={target.exerciseId}>
                     <span>{EXERCISE_BY_ID[target.exerciseId]?.name}</span>
@@ -305,7 +328,8 @@ export function CalendarScreen({
                     </span>
                   </li>
                 ))}
-              </ul>
+                </ul>
+              </>
             ) : (
               <p className="fine-print">这一天没有安排训练。</p>
             )}
@@ -317,6 +341,11 @@ export function CalendarScreen({
                 <p>
                   <strong>{selectedPlan.day.name}</strong> 在等你。
                 </p>
+                <div className="part-tag-row day-prompt-parts">
+                  {selectedPlan.day.focusBodyParts.map((partId) => (
+                    <PartTag key={partId} partId={partId} />
+                  ))}
+                </div>
                 <ul className="plan-preview-list">
                   {selectedPlan.day.exercises.map((target) => (
                     <li key={target.exerciseId}>
@@ -374,6 +403,130 @@ export function CalendarScreen({
             </button>
           </div>
         )}
+      </section>
+
+      <section className="month-agenda" aria-label="本月日程">
+        <button
+          type="button"
+          className={`card agenda-toggle${agendaOpen ? ' is-open' : ''}`}
+          aria-expanded={agendaOpen}
+          onClick={() => setAgendaOpen((previous) => !previous)}
+        >
+          <span className="agenda-toggle-copy">
+            <span className="eyebrow">MONTHLY AGENDA</span>
+            <span className="agenda-toggle-title">本月日程</span>
+            <span className="agenda-toggle-sub">
+              {formatMonthTitle(anchor)} · {agendaDates.length} 天有记录或计划
+            </span>
+          </span>
+          <span className="agenda-toggle-action">
+            {agendaOpen ? '收起' : '展开'}
+            <span className="agenda-toggle-icon" aria-hidden="true">
+              <Icon name="chevronRight" size={17} />
+            </span>
+          </span>
+        </button>
+
+        {agendaOpen &&
+          (agendaDates.length === 0 ? (
+            <p className="card agenda-empty">
+              这个月还没有训练记录，也没有当前计划的安排。选一套计划后，日历会提前标出训练日和动作。
+            </p>
+          ) : (
+            <div className="agenda-list">
+              {agendaDates.map((dateKey) => {
+                const workouts = byDate.get(dateKey) ?? []
+                const planDay = getPlanDayForDate(state.activePlan, dateKey, state.customPlans)
+                const recorded = workouts.length > 0
+                const partIds = recorded
+                  ? BODY_PARTS.filter((part) =>
+                      workouts.some((workout) => workout.bodyParts.includes(part.id)),
+                    ).map((part) => part.id)
+                  : (planDay?.day.focusBodyParts ?? [])
+                const exerciseRows = recorded
+                  ? workouts.flatMap((workout) =>
+                      workout.exercises.map((logged) => {
+                        const exercise = EXERCISE_BY_ID[logged.exerciseId]
+                        return {
+                          key: `${workout.id}-${logged.exerciseId}`,
+                          name: logged.displayName?.trim() || exercise?.name || '未知动作',
+                          detail: lastPerformanceSummary(logged.sets),
+                          part: exercise?.primaryBodyPart,
+                        }
+                      }),
+                    )
+                  : (planDay?.day.exercises ?? []).map((target) => {
+                      const exercise = EXERCISE_BY_ID[target.exerciseId]
+                      return {
+                        key: target.exerciseId,
+                        name: exercise?.name ?? '未知动作',
+                        detail: `${target.sets} 组 × ${target.repMin}–${target.repMax} 次`,
+                        part: exercise?.primaryBodyPart,
+                      }
+                    })
+                const statusLabel = recorded
+                  ? workouts.length > 1
+                    ? `已记录 ×${workouts.length}`
+                    : '已记录'
+                  : '计划'
+                return (
+                  <article className={`card agenda-day${recorded ? ' is-recorded' : ' is-planned'}`} key={dateKey}>
+                    <button
+                      type="button"
+                      className="agenda-day-head"
+                      aria-label={`查看 ${formatDateTitle(dateKey)} 的训练详情`}
+                      onClick={() => openAgendaDay(dateKey)}
+                    >
+                      <span className="agenda-date">
+                        <span className="agenda-date-day">{parseDateKey(dateKey).getDate()}</span>
+                        <span className="agenda-date-text">
+                          <span className="agenda-date-title">{formatDateTitle(dateKey)}</span>
+                          <span className="agenda-date-sub">
+                            {planDay
+                              ? `${planDay.plan.name} · ${planDay.day.name}`
+                              : recorded
+                                ? '自由训练'
+                                : '计划训练日'}
+                          </span>
+                        </span>
+                      </span>
+                      <span className={`agenda-status${recorded ? ' is-recorded' : ''}`}>{statusLabel}</span>
+                    </button>
+                    <div className="part-tag-row agenda-parts">
+                      {partIds.map((partId) => (
+                        <PartTag key={partId} partId={partId} />
+                      ))}
+                    </div>
+                    {exerciseRows.length > 0 ? (
+                      <div className="agenda-exercises">
+                        {exerciseRows.map((row) => {
+                          const part = row.part ? BODY_PART_BY_ID[row.part] : null
+                          return (
+                            <div className="agenda-exercise-row" key={row.key}>
+                              <span className="agenda-exercise-name">
+                                {part && (
+                                  <span
+                                    className="agenda-exercise-part"
+                                    style={{ '--part-color': part.color } as CSSProperties}
+                                  >
+                                    {part.short}
+                                  </span>
+                                )}
+                                {row.name}
+                              </span>
+                              <span className="agenda-exercise-detail">{row.detail}</span>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    ) : (
+                      <p className="agenda-body-only">只记录了部位，还没有动作明细。</p>
+                    )}
+                  </article>
+                )
+              })}
+            </div>
+          ))}
       </section>
     </div>
   )
