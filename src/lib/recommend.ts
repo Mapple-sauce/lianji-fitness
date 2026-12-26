@@ -1,4 +1,4 @@
-import type { PlanExercise, Profile, WorkoutExercise } from '../types'
+import type { PlanExercise, PlanTemplate, Profile, WeekdayKey, WorkoutExercise } from '../types'
 
 export interface PlanRecommendation {
   planId: string
@@ -51,4 +51,30 @@ export function getProgressionHint(
   if (last.sets.length < target.sets) return null
   if (!last.sets.every((set) => set.reps >= target.repMax)) return null
   return PROGRESSION_HINT
+}
+
+/** Monday-first ordering used when mapping selected weekdays to plan days. */
+export const WEEKDAY_PICKER_ORDER = [1, 2, 3, 4, 5, 6, 0] as const
+
+/**
+ * Build the weekday → plan-day map for activating a template.
+ * A user may pick 2 up to template.days.length weekdays; the i-th selected
+ * weekday (Monday-first) maps to the i-th day of the template.
+ */
+export function buildWeekdayMap(
+  template: PlanTemplate,
+  selectedWeekdays: number[],
+): Partial<Record<WeekdayKey, string>> {
+  const unique = [...new Set(selectedWeekdays)]
+  if (unique.length !== selectedWeekdays.length) throw new Error('训练日不能重复')
+  if (unique.some((d) => !Number.isInteger(d) || d < 0 || d > 6)) throw new Error('训练日无效')
+  if (unique.length < 2 || unique.length > template.days.length) {
+    throw new Error(`请选择 2 到 ${template.days.length} 个训练日`)
+  }
+  const ordered = WEEKDAY_PICKER_ORDER.filter((weekday) => unique.includes(weekday))
+  const map: Partial<Record<WeekdayKey, string>> = {}
+  ordered.forEach((weekday, index) => {
+    map[String(weekday) as WeekdayKey] = template.days[index].id
+  })
+  return map
 }

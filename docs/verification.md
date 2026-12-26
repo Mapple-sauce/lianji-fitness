@@ -1,0 +1,89 @@
+# 验收记录
+
+- 日期：2026-12-26
+- 验收设备：Android 为主要目标；浏览器用 Chromium（390×844 手机视口、DPR 2、zh-CN、Asia/Shanghai、触屏）验证
+- 设计文档：[2026-12-25-fitness-app-design.md](superpowers/specs/2026-12-25-fitness-app-design.md)
+
+## 自动化检查
+
+| 检查 | 结果 | 证据 |
+|---|---|---|
+| 单元测试 `npm test` | 7 个测试文件、79 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿 |
+| TypeScript + 生产构建 `npm run build` | 通过 | `dist/` 含 `index.html`、JS/CSS、字体、`manifest.webmanifest`、`sw.js`、3 个 PNG 图标 |
+| `scripts/e2e_flow.py` | PASS | [e2e-report.json](../screenshots/e2e-report.json) |
+| `scripts/e2e_secondary.py` | PASS | [secondary-report.json](../screenshots/secondary-report.json) |
+| `scripts/e2e_pwa.py`（生产预览） | PASS | 支持 offline reload；见下方说明和报告 |
+| `scripts/e2e_corrupt.py` | PASS | 损坏数据不静默覆盖，原文可下载，清空后回到引导 |
+
+## 已实际走过的流程（Chromium 手机视口）
+
+### 主流程（e2e_flow.py）
+1. 首次打开 → 欢迎页 → 开始设置 → 选增肌/健身房 → 看到推荐「新手全身入门」
+2. 使用这个计划 → 选训练日 三/五/六 → 开始练
+3. 日历首页：今日建议显示「今日计划 · 新手全身入门 · 全身 C」；月历今日格高亮，计划日有空心圈
+4. 开始今日训练 → 计划带入 5 个动作、13 组 → 修改第一组重量为 40kg → 保存
+5. 今日建议变为「今日已完成」；日历格出现 胸/背/臂 等部位标记；详情中正确显示 40kg × 10 等摘要
+6. 选昨天 → 记录这次训练 → 只选「胸」 → 保存 → 昨日格显示「胸」，详情显示「只记录了部位」
+7. 统计（本周）：训练次数 2、训练天数 2、总组数 13、总容量 400kg；部位组数 手臂 4、胸 3、背 3、腿 3
+8. 本月切换正常
+9. 计划页：当前计划卡片；本周已练 1 / 3；计划详情页完整显示 3 个训练日动作与组次
+10. 我的页；导出备份 `fitness-backup-2026-12-26.json`（2 条 workouts）；导入无效 JSON 显示错误且状态不变；导入刚导出的备份成功
+11. 刷新页面：不重复引导，数据仍在
+12. 清空所有数据：确认后回到引导页
+
+### 第二条路径（e2e_secondary.py）
+- 跳过引导 → 日历空状态 → 计划页提示「先让我认识你」→ 去「我的」设个人情况（健身房/每周4天）
+- 我的 → 保存个人情况 → 计划页推荐「上下肢分化」→ 打开安排训练日对话框（默认 4 天）→ 开始这个计划
+- 当前计划卡片显示「上下肢分化」；取消当前计划 → 恢复推荐
+- 从日历新建训练 → 添加动作 → 搜索「卧推」→ 添加「杠铃卧推」→ 自动选部位「胸」→ 修改第一组为 30kg → 保存
+- 日历正确显示 `杠铃卧推`、`30kg × 10`、`自重 × 10`
+- 「再记一次训练」→「复制上次」→ 动作和组/重量被复制 → 保存后同日两条记录
+- 编辑 → 删除其中一条 → 记录数减为 1
+- 点未来日期：只显示「这一天还没到」，没有「记录这次训练」/按计划按钮（只读）
+- 刷新：保留跳过引导状态、个人情况、剩余记录
+
+### 关键边界 / Review Focus
+- **本地日期**：2026-12-25 的星期计算为周五；周首为周一；跨月、跨年、闰日、42 格日历有单元测试
+- **损坏/导入数据**：非 JSON、错误 schema、错误 body part、负重量、0 次、无组、无部位和动作、未来日期、无效 activePlan 都由 `validateState` 拒绝；不覆盖原数据
+- **部分输入**：只记部位的记录可以保存并进日历，但不计入部位组数；空白重量显示为自重；次数 0 被拒绝
+- **计划边界**：`startedOn` 之前不计本周已练；更换计划重置为今天；可选 2～模板天数个训练日（周一优先排序映射）；非计划日显示休息日
+- **PWA 离线**：首次在线加载后 Service Worker 控制页面；断网 reload 仍可打开，已加的记录仍在，断网切到统计页也正常
+- **无横向溢出**：390×844 下走过 welcome / questions / recommend / days / calendar / editor / stats / plans / plan-detail / me 均检查 `scrollWidth ≤ innerWidth`
+- **无 console/page error**：上述 E2E 均收集；最后为 0 条
+
+## PWA 验证细节
+
+- Manifest：`name`、`short_name`、`display: standalone`、`start_url: /`、`scope: /`、`theme_color`、`background_color` 正确
+- 图标：`icon-192.png` (192×192)、`icon-512.png` (512×512)、`icon-maskable-512.png` (512×512, purpose maskable)；与声明尺寸一致
+- `Page.getAppManifest` errors：`[]`
+- Headless Chromium 的 `Page.getInstallabilityErrors` 仅返回 `in-incognito`（因为 Playwright 使用无痕上下文；不是 manifest 错误）
+- Service Worker：`navigator.serviceWorker.controller` 存在；离线 reload 成功
+- 请求来源：本地验证仅 `http://127.0.0.1:4173`，无第三方分析/广告/远程字体请求
+- 通过临时 HTTPS 隧道访问时 Nginx/Vite 允许 pinggy 域名（`vite.config.ts` 的 `allowedHosts`）。Pinggy 免费隧道会先显示一次访客提醒页，点 `Enter site` 后进入练记。
+- 临时隧道有失效时间（Pinggy 免费约 60 分钟）；长期使用请把 `dist/` 部署到固定 HTTPS 静态托管。
+
+## 截图
+
+- 欢迎页：[01-onboarding-welcome.png](../screenshots/01-onboarding-welcome.png)
+- 问卷：[02-onboarding-questions.png](../screenshots/02-onboarding-questions.png)
+- 推荐页：[03-onboarding-recommend.png](../screenshots/03-onboarding-recommend.png)
+- 选择训练日：[04-onboarding-days.png](../screenshots/04-onboarding-days.png)
+- 日历（今日计划）：[05-calendar-today-plan.png](../screenshots/05-calendar-today-plan.png)
+- 训练编辑：[06-workout-editor.png](../screenshots/06-workout-editor.png)
+- 保存后的日历：[08-calendar-today-saved.png](../screenshots/08-calendar-today-saved.png)
+- 仅记录部位的过去日期：[10-calendar-past-bodypart.png](../screenshots/10-calendar-past-bodypart.png)
+- 统计：[11-stats-week.png](../screenshots/11-stats-week.png)
+- 计划页：[13-plans.png](../screenshots/13-plans.png)
+- 计划详情：[14-plan-detail.png](../screenshots/14-plan-detail.png)
+- 我的：[15-me.png](../screenshots/15-me.png)
+- 安排训练日对话框：[32-weekday-dialog.png](../screenshots/32-weekday-dialog.png)
+- 动作搜索：[34-exercise-picker-search.png](../screenshots/34-exercise-picker-search.png)
+- 添加动作后的编辑页：[35-editor-added-exercise.png](../screenshots/35-editor-added-exercise.png)
+- 断网后的日历：[20-pwa-offline-calendar.png](../screenshots/20-pwa-offline-calendar.png)
+
+（部分截图用 full_page，固定定位的底部导航/临时 toast 在长图里会出现在截图中间，这是截图方式导致；单屏实际显示正常。）
+
+## 未做的手工验证
+
+- 没有在真实的 Android 手机上点过一次「安装应用」；只验证了 manifest / 图标 / service worker / offline 与 Chromium 的安装检查（除 incognito 提示外无错误）。
+- 没有实际试过数据量很大时的表现、浏览器清理存储/卸载后恢复（文档已说明需先导出备份）。

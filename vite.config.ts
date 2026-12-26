@@ -3,6 +3,14 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  // Temporary HTTPS tunnels used to open the built PWA on the phone.
+  // Vite rejects unknown Host headers by default (DNS rebinding protection).
+  server: {
+    allowedHosts: ['.free.pinggy.net', '.run.pinggy-free.link'],
+  },
+  preview: {
+    allowedHosts: ['.free.pinggy.net', '.run.pinggy-free.link'],
+  },
   plugins: [
     react(),
     VitePWA({

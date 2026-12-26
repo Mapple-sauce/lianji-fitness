@@ -1,0 +1,49 @@
+{
+  "steps": [
+    "loaded production build and skipped onboarding",
+    "service worker active and controlling the page",
+    "manifest valid with 3 icons",
+    "CDP installability check completed",
+    "offline reload works and the record is still present",
+    "offline navigation to stats works"
+  ],
+  "controller": true,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "size": [
+        192,
+        192
+      ],
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "purpose": "maskable"
+    }
+  ],
+  "manifestErrors": [],
+  "installabilityErrors": [
+    {
+      "errorId": "in-incognito",
+      "errorArguments": []
+    }
+  ],
+  "origins": [
+    "http://127.0.0.1:4173"
+  ],
+  "ok": true,
+  "consoleErrors": []
+}

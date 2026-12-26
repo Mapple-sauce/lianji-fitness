@@ -1,0 +1,92 @@
+{
+  "steps": [
+    "screenshot: 01-onboarding-welcome",
+    "browser today=2026-12-26 js_weekday=6",
+    "screenshot: 02-onboarding-questions",
+    "screenshot: 03-onboarding-recommend",
+    "chosen weekdays=[3, 5, 6], expected today plan day=全身 C",
+    "screenshot: 04-onboarding-days",
+    "screenshot: 05-calendar-today-plan",
+    "screenshot: 06-workout-editor",
+    "screenshot: 07-workout-editor-filled",
+    "screenshot: 08-calendar-today-saved",
+    "after first save: 5 exercises, 13 sets",
+    "screenshot: 09-editor-bodypart-only",
+    "screenshot: 10-calendar-past-bodypart",
+    "stat numbers: ['2', '2', '13', '400\\nkg']",
+    "body-part bars: ['手臂\\n4', '胸\\n3', '背\\n3', '腿\\n3']",
+    "screenshot: 11-stats-week",
+    "screenshot: 12-stats-month",
+    "plan progress: 1 / 3",
+    "screenshot: 13-plans",
+    "screenshot: 14-plan-detail",
+    "screenshot: 15-me",
+    "exported backup: fitness-backup-2026-12-26.json (workouts=2)",
+    "invalid import toast: 导入失败：文件不是有效的 JSON",
+    "screenshot: 16-me-invalid-import",
+    "screenshot: 17-calendar-after-reload",
+    "clear-all returned to onboarding",
+    "screenshot: 18-onboarding-after-clear"
+  ],
+  "errors": [],
+  "console": [],
+  "data": {
+    "overflow": {
+      "onboarding-welcome": {
+        "sw": 390,
+        "iw": 390
+      },
+      "onboarding-questions": {
+        "sw": 390,
+        "iw": 390
+      },
+      "onboarding-recommend": {
+        "sw": 390,
+        "iw": 390
+      },
+      "onboarding-days": {
+        "sw": 390,
+        "iw": 390
+      },
+      "calendar-with-plan": {
+        "sw": 390,
+        "iw": 390
+      },
+      "workout-editor": {
+        "sw": 390,
+        "iw": 390
+      },
+      "calendar-after-save": {
+        "sw": 390,
+        "iw": 390
+      },
+      "calendar-bodypart-only": {
+        "sw": 390,
+        "iw": 390
+      },
+      "stats": {
+        "sw": 390,
+        "iw": 390
+      },
+      "plans": {
+        "sw": 390,
+        "iw": 390
+      },
+      "plan-detail": {
+        "sw": 390,
+        "iw": 390
+      },
+      "me": {
+        "sw": 390,
+        "iw": 390
+      },
+      "calendar-after-reload": {
+        "sw": 390,
+        "iw": 390
+      }
+    },
+    "today": "2026-12-26",
+    "download": "fitness-backup-2026-12-26.json"
+  },
+  "ok": true
+}

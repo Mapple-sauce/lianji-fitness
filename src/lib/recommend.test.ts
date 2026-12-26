@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { PlanExercise, Profile, WorkoutExercise } from '../types'
-import { getProgressionHint, PROGRESSION_HINT, recommendPlan } from './recommend'
+import { PLAN_BY_ID } from '../data/plans'
+import { buildWeekdayMap, getProgressionHint, PROGRESSION_HINT, recommendPlan } from './recommend'
 
 function profile(overrides: Partial<Profile> = {}): Profile {
   return { goal: 'muscle', experience: 'new', daysPerWeek: 3, equipment: 'gym', ...overrides }
@@ -55,5 +56,32 @@ describe('getProgressionHint', () => {
   it('returns null with no last performance or no plan target', () => {
     expect(getProgressionHint(undefined, target)).toBeNull()
     expect(getProgressionHint(last([10, 10, 10]), undefined)).toBeNull()
+  })
+})
+
+describe('buildWeekdayMap', () => {
+  const template = PLAN_BY_ID['beginner-fullbody']
+
+  it('maps selected weekdays in Monday-first order to the template days', () => {
+    expect(buildWeekdayMap(template, [5, 1, 3])).toEqual({
+      '1': 'beginner-fullbody-a',
+      '3': 'beginner-fullbody-b',
+      '5': 'beginner-fullbody-c',
+    })
+    expect(buildWeekdayMap(template, [0, 1])).toEqual({
+      '1': 'beginner-fullbody-a',
+      '0': 'beginner-fullbody-b',
+    })
+  })
+
+  it('accepts 2 to template.days.length selected weekdays, including fewer than all', () => {
+    expect(Object.keys(buildWeekdayMap(template, [2, 4])).sort()).toEqual(['2', '4'])
+  })
+
+  it('rejects duplicate, too few, too many or invalid weekdays', () => {
+    expect(() => buildWeekdayMap(template, [1])).toThrow(/2 到 3/)
+    expect(() => buildWeekdayMap(template, [1, 2, 3, 4])).toThrow(/2 到 3/)
+    expect(() => buildWeekdayMap(template, [1, 1, 3])).toThrow(/重复/)
+    expect(() => buildWeekdayMap(template, [1, 8])).toThrow(/无效/)
   })
 })

@@ -1,0 +1,7 @@
+{
+  "steps": [
+    "raw download preserves the original corrupt text",
+    "clear leads back to onboarding with a fresh state"
+  ],
+  "ok": true
+}

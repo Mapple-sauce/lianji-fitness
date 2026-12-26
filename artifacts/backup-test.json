@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "onboardingDone": true,
+  "profile": {
+    "goal": "muscle",
+    "experience": "new",
+    "daysPerWeek": 3,
+    "equipment": "gym"
+  },
+  "workouts": [
+    {
+      "id": "21e1190b-e44a-4a6d-9ea1-517944987d1a",
+      "date": "2026-12-26",
+      "bodyParts": [
+        "legs",
+        "chest",
+        "back",
+        "arms"
+      ],
+      "exercises": [
+        {
+          "exerciseId": "leg-press",
+          "sets": [
+            {
+              "weightKg": 40,
+              "reps": 10
+            },
+            {
+              "weightKg": null,
+              "reps": 10
+            },
+            {
+              "weightKg": null,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell-bench-press",
+          "sets": [
+            {
+              "weightKg": null,
+              "reps": 8
+            },
+            {
+              "weightKg": null,
+              "reps": 8
+            },
+            {
+              "weightKg": null,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "exerciseId": "one-arm-dumbbell-row",
+          "sets": [
+            {
+              "weightKg": null,
+              "reps": 10
+            },
+            {
+              "weightKg": null,
+              "reps": 10
+            },
+            {
+              "weightKg": null,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell-curl",
+          "sets": [
+            {
+              "weightKg": null,
+              "reps": 10
+            },
+            {
+              "weightKg": null,
+              "reps": 10
+            }
+          ]
+        },
+        {
+          "exerciseId": "triceps-pushdown",
+          "sets": [
+            {
+              "weightKg": null,
+              "reps": 10
+            },
+            {
+              "weightKg": null,
+              "reps": 10
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-12-25T16:41:58.252Z",
+      "updatedAt": "2026-12-25T16:41:59.020Z",
+      "planDayId": "beginner-fullbody-c"
+    },
+    {
+      "id": "cb0744e4-693d-4617-b27c-6ff50e88a720",
+      "date": "2026-12-25",
+      "bodyParts": [
+        "chest"
+      ],
+      "exercises": [],
+      "createdAt": "2026-12-25T16:41:59.491Z",
+      "updatedAt": "2026-12-25T16:42:00.213Z"
+    }
+  ],
+  "activePlan": {
+    "planId": "beginner-fullbody",
+    "startedOn": "2026-12-26",
+    "weekdayToPlanDay": {
+      "3": "beginner-fullbody-a",
+      "5": "beginner-fullbody-b",
+      "6": "beginner-fullbody-c"
+    }
+  },
+  "exportedAt": "2026-12-25T16:42:02.680Z"
+}

@@ -1,0 +1,21 @@
+{
+  "steps": [
+    "skip onboarding goes to calendar",
+    "screenshot: 30-skipped-calendar-empty",
+    "screenshot: 31-me-new-profile",
+    "screenshot: 32-weekday-dialog",
+    "plan activated from plan page with weekday dialog",
+    "screenshot: 33-current-plan",
+    "plan cancellation works",
+    "screenshot: 34-exercise-picker-search",
+    "screenshot: 35-editor-added-exercise",
+    "exercise picker adds exercise, auto-adds body part, and saves",
+    "复制上次 duplicates exercise sets into a second record",
+    "edit/delete removes one record",
+    "future date is view-only",
+    "screenshot: 36-future-date-view",
+    "reload keeps skipped-onboarding state, profile and record"
+  ],
+  "ok": true,
+  "errors": []
+}
