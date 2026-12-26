@@ -124,7 +124,6 @@ textarea:focus-visible {
 
 .app-main {
   position: relative;
-  z-index: 1;
   padding-bottom: calc(88px + env(safe-area-inset-bottom));
 }
 
@@ -3136,4 +3135,552 @@ textarea:focus-visible {
   .today-title {
     font-size: 23px;
   }
+}
+
+/* ---------- v2: rest timer ---------- */
+
+.rest-dock {
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 -12px 24px -22px rgba(28, 42, 34, 0.45);
+}
+
+.rest-kicker {
+  color: var(--muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.rest-presets {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.rest-presets button {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.rest-presets button:hover {
+  border-color: var(--ink);
+  background: var(--card);
+}
+
+.rest-dock.is-running {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.rest-dock.is-running .rest-kicker {
+  color: var(--lime);
+}
+
+.rest-countdown {
+  margin-left: 2px;
+  font-family: var(--font-num);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.rest-add,
+.rest-stop {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 245, 230, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 245, 230, 0.05);
+  color: var(--card);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.rest-add {
+  margin-left: auto;
+}
+
+.rest-add:hover,
+.rest-stop:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  font-size: 12.5px;
+}
+
+/* ---------- v2: custom plan editor ---------- */
+
+.text-input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.text-input:focus {
+  border-color: var(--accent);
+}
+
+.plan-name-input {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.plan-desc-input {
+  min-height: 52px;
+  margin-top: 8px;
+  resize: vertical;
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.custom-equipment-field {
+  margin-top: 16px;
+}
+
+.custom-equipment-field legend {
+  margin-bottom: 9px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.custom-day-card {
+  margin-bottom: 12px;
+  padding: 14px 13px 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.custom-day-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.custom-day-number {
+  min-width: 34px;
+  color: var(--accent-deep);
+  font-family: var(--font-num);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.day-name-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.custom-day-focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  margin-bottom: 8px;
+}
+
+.custom-ex-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.custom-exercise {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.custom-exercise:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.custom-exercise-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.custom-exercise-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.custom-exercise-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.custom-exercise-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.custom-exercise-fields input {
+  width: 58px;
+  min-height: 40px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 19px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.custom-exercise-fields input:focus {
+  border-color: var(--accent);
+  background: var(--card);
+}
+
+.range-dash {
+  padding-bottom: 11px;
+  color: var(--muted);
+}
+
+.custom-add-exercise {
+  margin-top: 2px;
+}
+
+.add-day-btn {
+  margin-top: 2px;
+}
+
+.custom-plan-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.custom-plan-tools .btn {
+  flex: 1;
+}
+
+.custom-tag {
+  padding: 2px 6px;
+  border: 1px solid rgba(224, 89, 47, 0.4);
+  border-radius: 999px;
+  color: var(--accent-deep);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.create-plan-btn {
+  margin-top: 11px;
+}
+
+/* ---------- v2: records & progress ---------- */
+
+.records-card {
+  margin-top: 14px;
+  padding: 18px 16px 14px;
+}
+
+.records-copy {
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.record-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.record-row:first-child {
+  border-top: 0;
+}
+
+.record-row:hover .record-name {
+  color: var(--accent-deep);
+}
+
+.record-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.record-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.record-sub {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.record-value {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.record-value strong {
+  font-family: var(--font-num);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.record-value small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.record-row > svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.records-footnote {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 4px 0 14px;
+}
+
+.progress-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 9px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+}
+
+.progress-stat span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.progress-stat strong {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-num);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.progress-stat strong small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.progress-stat-accent {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--card);
+}
+
+.progress-stat-accent span,
+.progress-stat-accent strong small {
+  color: var(--lime);
+}
+
+.progress-chart-card {
+  margin-bottom: 14px;
+  padding: 12px 10px 9px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.progress-chart-card .section-title {
+  font-size: 17px;
+}
+
+.progress-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
+  overflow: visible;
+}
+
+.progress-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.progress-area {
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.progress-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.progress-dot {
+  fill: var(--card);
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+
+.progress-dot.is-latest {
+  fill: var(--accent);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+
+.progress-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.progress-no-weight {
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 13px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.progress-history {
+  margin-bottom: 12px;
+}
+
+.progress-history .section-title {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.progress-history-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.progress-history-date {
+  flex: 0 0 auto;
+  width: 94px;
+  padding-top: 3px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+.progress-history-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.progress-history-main strong {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-family: var(--font-num);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.progress-history-main strong small {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 400;
+}
+
+.progress-history-main > span {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.progress-footnote {
+  margin-top: 4px;
 }

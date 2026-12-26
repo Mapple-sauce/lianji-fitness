@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState, type CSSProperties } from 'react'
-import type { Workout } from '../types'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import type { PlanTemplate, Workout } from '../types'
 import { BODY_PARTS, BODY_PART_BY_ID } from '../data/bodyParts'
 import { EXERCISE_BY_ID } from '../data/exercises'
 import { getPlanExercise, lastPerformanceSummary } from '../data/plans'
@@ -18,11 +18,32 @@ function cloneSets(sets: { weightKg: number | null; reps: number }[]) {
   return sets.map((set) => ({ weightKg: set.weightKg, reps: set.reps }))
 }
 
+function playRestBeep() {
+  try {
+    const ctx = new AudioContext()
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = 'sine'
+    osc.frequency.value = 880
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.02)
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25)
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start()
+    osc.stop(ctx.currentTime + 0.26)
+    window.setTimeout(() => void ctx.close(), 400)
+  } catch {
+    // Sound is a nice-to-have; the visible timer and vibration still work.
+  }
+}
+
 export function WorkoutEditor({
   initial,
   isNew,
   today,
   workouts,
+  customPlans = [],
   onSave,
   onDelete,
   onClose,
@@ -31,6 +52,7 @@ export function WorkoutEditor({
   isNew: boolean
   today: string
   workouts: Workout[]
+  customPlans?: PlanTemplate[]
   onSave: (draft: Workout) => void
   onDelete: (workoutId: string) => void
   onClose: () => void
@@ -38,12 +60,38 @@ export function WorkoutEditor({
   const [draft, setDraft] = useState<Workout>(initial)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [restEndsAt, setRestEndsAt] = useState<number | null>(null)
+  const [nowMs, setNowMs] = useState(() => Date.now())
+  const [restMessage, setRestMessage] = useState<string | null>(null)
   const scrollRef = useRef<HTMLDivElement | null>(null)
 
   const planContext = useMemo(
-    () => (draft.planDayId ? findPlanDayById(draft.planDayId) : null),
-    [draft.planDayId],
+    () => (draft.planDayId ? findPlanDayById(draft.planDayId, customPlans) : null),
+    [draft.planDayId, customPlans],
   )
+
+  useEffect(() => {
+    if (restEndsAt === null) return
+    const tick = () => {
+      const now = Date.now()
+      setNowMs(now)
+      if (now >= restEndsAt) {
+        setRestEndsAt(null)
+        setRestMessage('休息结束，开始下一组吧')
+        if (typeof navigator.vibrate === 'function') navigator.vibrate(200)
+        playRestBeep()
+      }
+    }
+    tick()
+    const timer = window.setInterval(tick, 250)
+    return () => window.clearInterval(timer)
+  }, [restEndsAt])
+
+  function startRest(seconds: number) {
+    setNowMs(Date.now())
+    setRestMessage(null)
+    setRestEndsAt(Date.now() + seconds * 1000)
+  }
 
   function togglePart(partId: (typeof BODY_PARTS)[number]['id']) {
     setDraft((prev) => ({
@@ -55,7 +103,7 @@ export function WorkoutEditor({
   }
 
   function addExercise(exerciseId: string) {
-    setDraft((prev) => draftWithExercise(prev, exerciseId, workouts))
+    setDraft((prev) => draftWithExercise(prev, exerciseId, workouts, customPlans))
     setPickerOpen(false)
     setError(null)
   }
@@ -137,6 +185,9 @@ export function WorkoutEditor({
   function remove() {
     if (window.confirm('确定删除这次训练吗？这一步不能撤销。')) onDelete(draft.id)
   }
+
+  const restSeconds = restEndsAt === null ? 0 : Math.max(0, Math.ceil((restEndsAt - nowMs) / 1000))
+  const restDisplay = `${Math.floor(restSeconds / 60)}:${String(restSeconds % 60).padStart(2, '0')}`
 
   return (
     <div className="screen-overlay">
@@ -236,7 +287,7 @@ export function WorkoutEditor({
                 const last = getLastExerciseEntry(workouts, entry.exerciseId, draft.date)
                 const target = planContext
                   ? getPlanExercise(planContext.day, entry.exerciseId)
-                  : targetForDraft(draft, entry.exerciseId)
+                  : targetForDraft(draft, entry.exerciseId, customPlans)
                 const hint = getProgressionHint(last, target)
                 return (
                   <article className="exercise-card" key={entry.exerciseId}>
@@ -393,6 +444,47 @@ export function WorkoutEditor({
             )}
           </div>
         </div>
+
+        {draft.exercises.length > 0 && (
+          <div className={`rest-dock${restEndsAt !== null ? ' is-running' : ''}`} role="group" aria-label="组间休息计时器">
+            {restEndsAt !== null ? (
+              <>
+                <span className="rest-kicker">休息中</span>
+                <span className="rest-countdown" aria-live="polite">
+                  {restDisplay}
+                </span>
+                <button
+                  type="button"
+                  className="rest-add"
+                  onClick={() => setRestEndsAt((previous) => (previous === null ? null : previous + 30_000))}
+                >
+                  +30 秒
+                </button>
+                <button
+                  type="button"
+                  className="rest-stop"
+                  onClick={() => {
+                    setRestEndsAt(null)
+                    setRestMessage(null)
+                  }}
+                >
+                  结束
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="rest-kicker">{restMessage ?? '组间休息'}</span>
+                <div className="rest-presets">
+                  {[60, 90, 120].map((seconds) => (
+                    <button key={seconds} type="button" onClick={() => startRest(seconds)}>
+                      {seconds} 秒
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        )}
 
         {pickerOpen && (
           <ExercisePicker

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { AppState, Profile, Tab, Workout } from './types'
+import type { AppState, PlanTemplate, Profile, Tab, Workout } from './types'
 import { PLAN_BY_ID } from './data/plans'
 import { downloadTextFile } from './lib/download'
 import { buildWeekdayMap } from './lib/recommend'
+import { getPlanTemplate } from './lib/planCatalog'
 import { todayKey } from './lib/date'
 import {
   clearStoredState,
@@ -196,7 +197,10 @@ export function App() {
     if (!current) return
     try {
       if (options?.planId && options?.planDayId) {
-        setEditor({ draft: setFromPlan(options.planId, options.planDayId, date, current.workouts), isNew: true })
+        setEditor({
+          draft: setFromPlan(options.planId, options.planDayId, date, current.workouts, current.customPlans),
+          isNew: true,
+        })
       } else {
         const draft = emptyWorkoutDraft(date)
         if (options?.bodyPart) draft.bodyParts = [options.bodyPart]
@@ -239,7 +243,8 @@ export function App() {
   }
 
   function activatePlan(planId: string, weekdays: number[]) {
-    const template = PLAN_BY_ID[planId]
+    if (!current) return
+    const template = getPlanTemplate(planId, current.customPlans)
     if (!template) {
       notify('计划不存在', 'error')
       return
@@ -266,6 +271,51 @@ export function App() {
     setState((prev) => (prev ? { ...prev, profile } : prev))
   }
 
+  function saveCustomPlan(plan: PlanTemplate) {
+    if (!current) return
+    const wasActive = current.activePlan?.planId === plan.id
+    let nextActivePlan = current.activePlan
+    if (wasActive && nextActivePlan) {
+      const validDays = new Set(plan.days.map((day) => day.id))
+      const validEntries = Object.entries(nextActivePlan.weekdayToPlanDay).filter(
+        ([, dayId]) => typeof dayId === 'string' && validDays.has(dayId),
+      )
+      nextActivePlan =
+        validEntries.length >= 2
+          ? {
+              ...nextActivePlan,
+              weekdayToPlanDay: Object.fromEntries(validEntries) as typeof nextActivePlan.weekdayToPlanDay,
+            }
+          : null
+    }
+    setState((prev) => {
+      if (!prev) return prev
+      const list = prev.customPlans ?? []
+      const exists = list.some((item) => item.id === plan.id)
+      return {
+        ...prev,
+        customPlans: exists ? list.map((item) => (item.id === plan.id ? plan : item)) : [...list, plan],
+        activePlan: nextActivePlan,
+      }
+    })
+    notify(wasActive && !nextActivePlan ? '自定义计划已保存；请重新选择训练日' : '自定义计划已保存', 'success')
+  }
+
+  function deleteCustomPlan(planId: string) {
+    if (!current) return
+    const wasActive = current.activePlan?.planId === planId
+    setState((prev) =>
+      prev
+        ? {
+            ...prev,
+            customPlans: (prev.customPlans ?? []).filter((plan) => plan.id !== planId),
+            activePlan: prev.activePlan?.planId === planId ? null : prev.activePlan,
+          }
+        : prev,
+    )
+    notify(wasActive ? '已删除自定义计划并取消当前计划' : '已删除自定义计划', 'info')
+  }
+
   return (
     <div className="app-shell">
       <div className="app-main" aria-hidden={editor ? true : undefined} inert={editor ? true : undefined}>
@@ -285,6 +335,8 @@ export function App() {
             onActivate={activatePlan}
             onCancelPlan={cancelPlan}
             onGoMe={() => setTab('me')}
+            onSaveCustomPlan={saveCustomPlan}
+            onDeleteCustomPlan={deleteCustomPlan}
           />
         )}
         {tab === 'stats' && (
@@ -320,6 +372,7 @@ export function App() {
           isNew={editor.isNew}
           today={today}
           workouts={current.workouts}
+          customPlans={current.customPlans}
           onSave={saveWorkout}
           onDelete={deleteWorkout}
           onClose={() => setEditor(null)}

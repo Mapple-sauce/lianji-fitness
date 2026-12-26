@@ -60,6 +60,8 @@ export interface AppState {
   profile: Profile | null
   workouts: Workout[]
   activePlan: ActivePlan | null
+  /** User-created plans; absent in exports made before the v2 plan builder. */
+  customPlans?: PlanTemplate[]
 }
 
 export type ExerciseEquipment = 'barbell' | 'dumbbell' | 'machine' | 'bodyweight' | 'other'

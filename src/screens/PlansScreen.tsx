@@ -1,15 +1,18 @@
 import { useState } from 'react'
-import type { AppState } from '../types'
-import { PLANS, PLAN_BY_ID, getPlanDay } from '../data/plans'
+import type { AppState, PlanTemplate } from '../types'
+import { getPlanDay } from '../data/plans'
 import { EQUIPMENT_LABEL } from '../data/options'
 import { weekdayLabel } from '../lib/date'
+import { getAllPlans, getPlanTemplateOf, isBuiltInPlan } from '../lib/planCatalog'
 import { WEEKDAY_PICKER_ORDER, recommendPlan } from '../lib/recommend'
 import { getWeekProgress } from '../lib/stats'
 import { Icon } from '../components/Icon'
 import { PlanDetail } from '../components/PlanDetail'
 import { WeekdayPickerDialog } from '../components/WeekdayPicker'
+import { CustomPlanEditor } from '../components/CustomPlanEditor'
 
 type Activation = { planId: string; initialWeekdays?: number[] }
+type CustomEditorState = { planId: string | null }
 
 export function PlansScreen({
   state,
@@ -17,22 +20,35 @@ export function PlansScreen({
   onActivate,
   onCancelPlan,
   onGoMe,
+  onSaveCustomPlan,
+  onDeleteCustomPlan,
 }: {
   state: AppState
   today: string
   onActivate: (planId: string, weekdays: number[]) => void
   onCancelPlan: () => void
   onGoMe: () => void
+  onSaveCustomPlan: (plan: PlanTemplate) => void
+  onDeleteCustomPlan: (planId: string) => void
 }) {
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null)
   const [activation, setActivation] = useState<Activation | null>(null)
+  const [customEditor, setCustomEditor] = useState<CustomEditorState | null>(null)
 
   const activePlan = state.activePlan
-  const activeTemplate = activePlan ? PLAN_BY_ID[activePlan.planId] : undefined
+  const activeTemplate = activePlan ? getPlanTemplateOf(state, activePlan.planId) : undefined
+  const allPlans = getAllPlans(state.customPlans)
   const weekProgress = getWeekProgress(state.workouts, activePlan, today)
   const recommendation = state.profile ? recommendPlan(state.profile) : null
-  const recPlan = recommendation ? PLAN_BY_ID[recommendation.planId] : undefined
+  const recPlan = recommendation ? getPlanTemplateOf(state, recommendation.planId) : undefined
   const weekdayOrder: number[] = [...WEEKDAY_PICKER_ORDER]
+
+  const selectedPlan = selectedPlanId ? getPlanTemplateOf(state, selectedPlanId) : undefined
+  const activationPlan = activation ? getPlanTemplateOf(state, activation.planId) : undefined
+  const editingPlan =
+    customEditor && customEditor.planId ? getPlanTemplateOf(state, customEditor.planId) : undefined
+  const customCount = state.customPlans?.length ?? 0
+  const customIds = new Set((state.customPlans ?? []).map((plan) => plan.id))
 
   const activeSchedule =
     activePlan && activeTemplate
@@ -67,34 +83,37 @@ export function PlansScreen({
     onCancelPlan()
   }
 
-  if (selectedPlanId) {
-    const plan = PLAN_BY_ID[selectedPlanId]
-    if (plan) {
-      return (
-        <>
-          <PlanDetail
-            plan={plan}
-            isActive={state.activePlan?.planId === plan.id}
-            hasActivePlan={Boolean(state.activePlan)}
-            onBack={() => setSelectedPlanId(null)}
-            onActivateClick={() => openActivation(plan.id)}
-          />
-          {activation && (
-            <WeekdayPickerDialog
-              key={`${activation.planId}-${(activation.initialWeekdays ?? []).join('-')}`}
-              plan={plan}
-              initialWeekdays={activation.initialWeekdays}
-              isReplacing={Boolean(state.activePlan)}
-              onCancel={() => setActivation(null)}
-              onConfirm={confirmActivation}
-            />
-          )}
-        </>
-      )
-    }
+  function saveCustomPlan(plan: PlanTemplate) {
+    onSaveCustomPlan(plan)
+    setCustomEditor(null)
+    setSelectedPlanId(plan.id)
   }
 
-  return (
+  function askDeleteCustomPlan(plan: PlanTemplate) {
+    if (
+      !window.confirm(
+        `确定删除自定义计划「${plan.name}」吗？已经记录的训练不会被删除${state.activePlan?.planId === plan.id ? '，当前计划也会取消' : ''}。`,
+      )
+    ) {
+      return
+    }
+    onDeleteCustomPlan(plan.id)
+    setSelectedPlanId(null)
+    setActivation(null)
+  }
+
+  const detail = selectedPlan ? (
+    <PlanDetail
+      plan={selectedPlan}
+      isActive={state.activePlan?.planId === selectedPlan.id}
+      hasActivePlan={Boolean(state.activePlan)}
+      isCustom={!isBuiltInPlan(selectedPlan.id)}
+      onBack={() => setSelectedPlanId(null)}
+      onActivateClick={() => openActivation(selectedPlan.id)}
+      onEdit={() => setCustomEditor({ planId: selectedPlan.id })}
+      onDelete={() => askDeleteCustomPlan(selectedPlan)}
+    />
+  ) : (
     <div className="page-page plans-page">
       <header className="page-head">
         <div>
@@ -170,15 +189,9 @@ export function PlansScreen({
             <button className="btn btn-secondary" type="button" onClick={() => setSelectedPlanId(recPlan.id)}>
               查看计划
             </button>
-            {state.activePlan?.planId === recPlan.id ? (
-              <span className="already-chip">
-                <Icon name="check" size={15} /> 当前计划
-              </span>
-            ) : (
-              <button className="btn btn-primary" type="button" onClick={() => openActivation(recPlan.id)}>
-                设为当前计划
-              </button>
-            )}
+            <button className="btn btn-primary" type="button" onClick={() => openActivation(recPlan.id)}>
+              设为当前计划
+            </button>
           </div>
         </section>
       ) : null}
@@ -186,11 +199,14 @@ export function PlansScreen({
       <section className="plans-list-section" aria-label="全部计划">
         <div className="section-title-row">
           <h2 className="section-title">全部计划</h2>
-          <span className="field-note">5 套基础模板</span>
+          <span className="field-note">
+            5 套基础{customCount > 0 ? ` · ${customCount} 套自定义` : ''}
+          </span>
         </div>
         <div className="plan-list">
-          {PLANS.map((plan, index) => {
+          {allPlans.map((plan, index) => {
             const isCurrent = state.activePlan?.planId === plan.id
+            const custom = customIds.has(plan.id)
             return (
               <button
                 type="button"
@@ -203,6 +219,7 @@ export function PlansScreen({
                 <span className="plan-row-main">
                   <span className="plan-row-name">
                     {plan.name}
+                    {custom && <span className="custom-tag">自定义</span>}
                     {isCurrent && <span className="current-tag">当前</span>}
                   </span>
                   <span className="plan-row-sub">
@@ -214,19 +231,40 @@ export function PlansScreen({
             )
           })}
         </div>
+
+        <button
+          type="button"
+          className="btn btn-secondary btn-block create-plan-btn"
+          onClick={() => setCustomEditor({ planId: null })}
+        >
+          <Icon name="plus" size={17} /> 新建自定义计划
+        </button>
         <p className="fine-print plans-footnote">计划只是通用健身参考，不替代专业教练或医生；有伤病请先咨询专业人士。</p>
       </section>
+    </div>
+  )
 
-      {activation && PLAN_BY_ID[activation.planId] && (
+  return (
+    <>
+      {detail}
+      {activation && activationPlan && (
         <WeekdayPickerDialog
           key={`${activation.planId}-${(activation.initialWeekdays ?? []).join('-')}`}
-          plan={PLAN_BY_ID[activation.planId]}
+          plan={activationPlan}
           initialWeekdays={activation.initialWeekdays}
           isReplacing={Boolean(state.activePlan)}
           onCancel={() => setActivation(null)}
           onConfirm={confirmActivation}
         />
       )}
-    </div>
+      {customEditor && (
+        <CustomPlanEditor
+          key={customEditor.planId ?? 'new-custom-plan'}
+          initial={editingPlan}
+          onSave={saveCustomPlan}
+          onCancel={() => setCustomEditor(null)}
+        />
+      )}
+    </>
   )
 }

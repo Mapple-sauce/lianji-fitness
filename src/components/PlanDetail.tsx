@@ -9,14 +9,20 @@ export function PlanDetail({
   plan,
   isActive,
   hasActivePlan,
+  isCustom = false,
   onBack,
   onActivateClick,
+  onEdit,
+  onDelete,
 }: {
   plan: PlanTemplate
   isActive: boolean
   hasActivePlan: boolean
+  isCustom?: boolean
   onBack: () => void
   onActivateClick: () => void
+  onEdit?: () => void
+  onDelete?: () => void
 }) {
   return (
     <div className="plan-detail page-page">
@@ -39,6 +45,20 @@ export function PlanDetail({
             </span>
           )}
         </div>
+        {isCustom && (
+          <div className="custom-plan-tools">
+            {onEdit && (
+              <button type="button" className="btn btn-secondary btn-sm" onClick={onEdit}>
+                <Icon name="edit" size={15} /> 编辑计划
+              </button>
+            )}
+            {onDelete && (
+              <button type="button" className="btn btn-danger-ghost btn-sm" onClick={onDelete}>
+                <Icon name="trash" size={15} /> 删除计划
+              </button>
+            )}
+          </div>
+        )}
       </header>
 
       <div className="plan-days">

@@ -5,6 +5,9 @@ import type {
   Equipment,
   Experience,
   Goal,
+  PlanDay,
+  PlanExercise,
+  PlanTemplate,
   Profile,
   WeekdayKey,
   Workout,
@@ -15,6 +18,8 @@ import { BODY_PART_IDS } from '../data/bodyParts'
 import { EXERCISE_BY_ID } from '../data/exercises'
 import { PLAN_BY_ID, getPlanDay } from '../data/plans'
 import { isDateKey, todayKey } from './date'
+import { validateCustomPlanTemplate } from './customPlan'
+import { getPlanTemplate } from './planCatalog'
 
 export const STORAGE_KEY = 'fitness-record:v1'
 
@@ -124,10 +129,79 @@ function validateWorkout(value: unknown, today: string): Workout {
   }
 }
 
-function validateActivePlan(value: unknown, today: string): ActivePlan {
+function validateCustomPlans(value: unknown): PlanTemplate[] {
+  if (!Array.isArray(value)) fail('自定义计划格式不正确')
+  const plans: PlanTemplate[] = []
+  const ids = new Set<string>()
+  for (const raw of value) {
+    if (!isRecord(raw)) fail('自定义计划格式不正确')
+    if (typeof raw.id !== 'string' || raw.id.length === 0) fail('自定义计划缺少 id')
+    if (PLAN_BY_ID[raw.id] || ids.has(raw.id)) fail('自定义计划的 id 与已有计划重复')
+    if (typeof raw.name !== 'string' || raw.name.trim().length === 0) fail('自定义计划缺少名称')
+    if (typeof raw.description !== 'string') fail('自定义计划的简介格式不正确')
+    if (!EQUIPMENT.includes(raw.equipment as Equipment)) fail('自定义计划的器械类型无效')
+    if (typeof raw.daysPerWeek !== 'number') fail('自定义计划的每周天数格式不正确')
+    if (!Array.isArray(raw.recommendedWeekdays)) fail('自定义计划的推荐训练日格式不正确')
+    if (!raw.recommendedWeekdays.every((day) => typeof day === 'number')) fail('自定义计划的推荐训练日格式不正确')
+    if (!Array.isArray(raw.days)) fail('自定义计划的训练日格式不正确')
+    const days: PlanDay[] = raw.days.map((item) => {
+      if (!isRecord(item)) fail('自定义计划的训练日格式不正确')
+      if (typeof item.id !== 'string' || item.id.length === 0) fail('自定义计划的训练日缺少 id')
+      if (typeof item.name !== 'string') fail('自定义计划的训练日缺少名称')
+      if (!Array.isArray(item.focusBodyParts) || !item.focusBodyParts.every(isBodyPart)) {
+        fail('自定义计划的训练日部位无效')
+      }
+      if (!Array.isArray(item.exercises)) fail('自定义计划的训练日动作格式不正确')
+      const exercises: PlanExercise[] = item.exercises.map((entry) => {
+        if (!isRecord(entry)) fail('自定义计划的动作格式不正确')
+        if (
+          typeof entry.exerciseId !== 'string' ||
+          typeof entry.sets !== 'number' ||
+          typeof entry.repMin !== 'number' ||
+          typeof entry.repMax !== 'number'
+        ) {
+          fail('自定义计划的动作数据无效')
+        }
+        return {
+          exerciseId: entry.exerciseId,
+          sets: entry.sets,
+          repMin: entry.repMin,
+          repMax: entry.repMax,
+        }
+      })
+      return {
+        id: item.id,
+        name: item.name,
+        focusBodyParts: [...item.focusBodyParts] as BodyPart[],
+        exercises,
+      }
+    })
+    const plan: PlanTemplate = {
+      id: raw.id,
+      name: raw.name,
+      equipment: raw.equipment as Equipment,
+      daysPerWeek: raw.daysPerWeek,
+      recommendedWeekdays: [...raw.recommendedWeekdays] as number[],
+      description: raw.description,
+      days,
+    }
+    const problems = validateCustomPlanTemplate(plan)
+    if (problems.length > 0) fail(`自定义计划「${plan.name}」无效：${problems[0]}`)
+    const dayIds = new Set<string>()
+    for (const day of plan.days) {
+      if (dayIds.has(day.id)) fail(`自定义计划「${plan.name}」的训练日 id 重复`)
+      dayIds.add(day.id)
+    }
+    ids.add(plan.id)
+    plans.push(plan)
+  }
+  return plans
+}
+
+function validateActivePlan(value: unknown, today: string, customPlans: PlanTemplate[]): ActivePlan {
   if (!isRecord(value)) fail('当前计划格式不正确')
   if (typeof value.planId !== 'string') fail('当前计划无效')
-  const plan = PLAN_BY_ID[value.planId]
+  const plan = getPlanTemplate(value.planId, customPlans)
   if (!plan) fail('当前计划不存在')
   if (!isDateKey(value.startedOn)) fail('当前计划的开始日期无效')
   if (value.startedOn > today) fail('当前计划不能在未来开始')
@@ -161,14 +235,18 @@ export function validateState(value: unknown, today: string = todayKey()): AppSt
   const profile = value.profile === null || value.profile === undefined ? null : validateProfile(value.profile)
   if (!Array.isArray(value.workouts)) fail('数据格式不正确：workouts 不是数组')
   const workouts = value.workouts.map((workout) => validateWorkout(workout, today))
+  const customPlans = value.customPlans === undefined ? undefined : validateCustomPlans(value.customPlans)
   const activePlan =
-    value.activePlan === null || value.activePlan === undefined ? null : validateActivePlan(value.activePlan, today)
+    value.activePlan === null || value.activePlan === undefined
+      ? null
+      : validateActivePlan(value.activePlan, today, customPlans ?? [])
   return {
     schemaVersion: 1,
     onboardingDone: value.onboardingDone,
     profile,
     workouts,
     activePlan,
+    ...(customPlans !== undefined ? { customPlans } : {}),
   }
 }
 

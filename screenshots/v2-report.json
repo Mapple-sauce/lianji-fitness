@@ -1,0 +1,29 @@
+{
+  "steps": [
+    "seeded 3 historical bench workouts; today=2026-12-26",
+    "screenshot: 50-v2-progress-modal",
+    "progress modal shows 3 points and best e1RM 54kg",
+    "screenshot: 51-v2-custom-plan-editor",
+    "custom plan saved with computed focus parts",
+    "screenshot: 52-v2-custom-plan-detail",
+    "custom plan active; today maps to 拉日",
+    "screenshot: 53-v2-custom-plan-calendar",
+    "custom plan prefill works in WorkoutEditor",
+    "screenshot: 54-v2-rest-timer",
+    "rest timer starts, counts down and stops",
+    "custom plan editing preserves the active plan when its days are unchanged",
+    "custom plan delete clears activePlan and returns to list"
+  ],
+  "overflow": {
+    "progress-modal": {
+      "sw": 390,
+      "iw": 390
+    },
+    "custom-plan-editor": {
+      "sw": 390,
+      "iw": 390
+    }
+  },
+  "ok": true,
+  "errors": []
+}

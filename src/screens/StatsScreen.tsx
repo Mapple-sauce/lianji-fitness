@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import type { AppState } from '../types'
 import { BODY_PARTS } from '../data/bodyParts'
+import { EXERCISE_BY_ID } from '../data/exercises'
 import {
   endOfMonth,
   endOfWeek,
@@ -9,7 +10,9 @@ import {
   startOfWeek,
 } from '../lib/date'
 import { bodyPartSetCounts, summarizeWorkouts } from '../lib/stats'
+import { getExerciseRecords } from '../lib/progress'
 import { Icon } from '../components/Icon'
+import { ExerciseProgressModal } from '../components/ExerciseProgressModal'
 
 type Period = 'week' | 'month'
 
@@ -23,6 +26,7 @@ export function StatsScreen({
   onGoCalendar: () => void
 }) {
   const [period, setPeriod] = useState<Period>('week')
+  const [selectedExerciseId, setSelectedExerciseId] = useState<string | null>(null)
   const start = period === 'week' ? startOfWeek(today) : startOfMonth(today)
   const end = period === 'week' ? endOfWeek(today) : endOfMonth(today)
   const summary = summarizeWorkouts(state.workouts, start, end)
@@ -32,6 +36,7 @@ export function StatsScreen({
     .sort((a, b) => b.count - a.count)
   const maxCount = Math.max(1, ...bars.map((entry) => entry.count))
   const numberFormatter = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 1 })
+  const records = getExerciseRecords(state.workouts)
 
   return (
     <div className="page-page stats-page">
@@ -144,6 +149,54 @@ export function StatsScreen({
             总容量 = 每组「重量 × 次数」之和；重量为空的自重动作按 0 计。
           </p>
         </>
+      )}
+
+      {records.length > 0 && (
+        <section className="card records-card" aria-label="动作纪录">
+          <div className="section-title-row">
+            <h2 className="section-title">动作纪录</h2>
+            <span className="field-note">全部训练</span>
+          </div>
+          <p className="records-copy">点一个动作，看看估算 1RM 和最近几次的变化。</p>
+          <div className="record-list">
+            {records.map((record) => {
+              const exercise = EXERCISE_BY_ID[record.exerciseId]
+              if (!exercise) return null
+              return (
+                <button
+                  type="button"
+                  key={record.exerciseId}
+                  className="record-row"
+                  aria-label={`查看${exercise.name}的进展`}
+                  onClick={() => setSelectedExerciseId(record.exerciseId)}
+                >
+                  <span className="record-main">
+                    <span className="record-name">{exercise.name}</span>
+                    <span className="record-sub">
+                      {record.sessions} 次训练 · 最近 {formatShortDate(record.lastDate)}
+                    </span>
+                  </span>
+                  <span className="record-value">
+                    <strong>{record.bestE1rm !== null ? record.bestE1rm : record.bestReps}</strong>
+                    <small>{record.bestE1rm !== null ? 'kg 估算' : '次'}</small>
+                  </span>
+                  <Icon name="chevronRight" size={18} />
+                </button>
+              )
+            })}
+          </div>
+          <p className="fine-print records-footnote">
+            估算 1RM 按 Epley 公式计算，仅作为趋势参考，不等于真实极限重量。
+          </p>
+        </section>
+      )}
+
+      {selectedExerciseId && (
+        <ExerciseProgressModal
+          exerciseId={selectedExerciseId}
+          workouts={state.workouts}
+          onClose={() => setSelectedExerciseId(null)}
+        />
       )}
     </div>
   )

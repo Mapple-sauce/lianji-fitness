@@ -67,7 +67,7 @@ export function CalendarScreen({
 
   const suggestion = getTodaySuggestion(state, today)
   const selectedWorkouts = byDate.get(selectedDate) ?? []
-  const selectedPlan = getPlanDayForDate(state.activePlan, selectedDate)
+  const selectedPlan = getPlanDayForDate(state.activePlan, selectedDate, state.customPlans)
   const todayWorkouts = byDate.get(today) ?? []
   const isFuture = selectedDate > today
   const anchorStart = startOfMonth(anchor)
@@ -185,7 +185,7 @@ export function CalendarScreen({
             )
             const isSelected = dateKey === selectedDate
             const isToday = dateKey === today
-            const planned = getPlanDayForDate(state.activePlan, dateKey) !== null
+            const planned = getPlanDayForDate(state.activePlan, dateKey, state.customPlans) !== null
             const labelParts = parts.map((part) => part.label).join('、')
             const classes = [
               'day-cell',

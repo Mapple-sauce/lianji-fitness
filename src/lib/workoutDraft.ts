@@ -8,8 +8,9 @@ import type {
   WorkoutSet,
 } from '../types'
 import { EXERCISE_BY_ID } from '../data/exercises'
-import { PLANS, PLAN_BY_ID, getPlanDay, getPlanExercise } from '../data/plans'
+import { getPlanDay, getPlanExercise } from '../data/plans'
 import { isDateKey } from './date'
+import { findPlanDayInCatalog, getPlanTemplate } from './planCatalog'
 import { getLastExerciseEntry } from './stats'
 
 export type WorkoutDraft = Workout
@@ -37,17 +38,20 @@ export function draftFromWorkout(workout: Workout): Workout {
   }
 }
 
-export function findPlanDayById(dayId: string): { plan: PlanTemplate; day: PlanDay } | null {
-  for (const plan of PLANS) {
-    const day = getPlanDay(plan, dayId)
-    if (day) return { plan, day }
-  }
-  return null
+export function findPlanDayById(
+  dayId: string,
+  customPlans: PlanTemplate[] = [],
+): { plan: PlanTemplate; day: PlanDay } | null {
+  return findPlanDayInCatalog(dayId, customPlans)
 }
 
-export function targetForDraft(draft: Workout, exerciseId: string): PlanExercise | undefined {
+export function targetForDraft(
+  draft: Workout,
+  exerciseId: string,
+  customPlans: PlanTemplate[] = [],
+): PlanExercise | undefined {
   if (!draft.planDayId) return undefined
-  const found = findPlanDayById(draft.planDayId)
+  const found = findPlanDayById(draft.planDayId, customPlans)
   if (!found) return undefined
   return getPlanExercise(found.day, exerciseId)
 }
@@ -68,8 +72,14 @@ export function buildInitialSets(
 }
 
 /** Build a new record with today's plan day already filled in. */
-export function setFromPlan(planId: string, planDayId: string, date: string, workouts: Workout[]): Workout {
-  const plan = PLAN_BY_ID[planId]
+export function setFromPlan(
+  planId: string,
+  planDayId: string,
+  date: string,
+  workouts: Workout[],
+  customPlans: PlanTemplate[] = [],
+): Workout {
+  const plan = getPlanTemplate(planId, customPlans)
   if (!plan) throw new Error('计划不存在')
   const day = getPlanDay(plan, planDayId)
   if (!day) throw new Error('计划日不存在')
@@ -84,11 +94,16 @@ export function setFromPlan(planId: string, planDayId: string, date: string, wor
 }
 
 /** Add an exercise to a draft, auto-selecting its primary body part. */
-export function draftWithExercise(draft: Workout, exerciseId: string, workouts: Workout[]): Workout {
+export function draftWithExercise(
+  draft: Workout,
+  exerciseId: string,
+  workouts: Workout[],
+  customPlans: PlanTemplate[] = [],
+): Workout {
   const exercise = EXERCISE_BY_ID[exerciseId]
   if (!exercise) throw new Error('动作不存在')
   if (draft.exercises.some((entry) => entry.exerciseId === exerciseId)) return draft
-  const target = targetForDraft(draft, exerciseId)
+  const target = targetForDraft(draft, exerciseId, customPlans)
   const nextExercises: WorkoutExercise[] = [
     ...draft.exercises,
     { exerciseId, sets: buildInitialSets(exerciseId, draft.date, workouts, target) },

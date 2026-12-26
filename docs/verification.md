@@ -8,12 +8,27 @@
 
 | 检查 | 结果 | 证据 |
 |---|---|---|
-| 单元测试 `npm test` | 7 个测试文件、79 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿 |
+| 单元测试 `npm test` | 10 个测试文件、98 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿、自定义计划、进展计算 |
 | TypeScript + 生产构建 `npm run build` | 通过 | `dist/` 含 `index.html`、JS/CSS、字体、`manifest.webmanifest`、`sw.js`、3 个 PNG 图标 |
 | `scripts/e2e_flow.py` | PASS | [e2e-report.json](../screenshots/e2e-report.json) |
 | `scripts/e2e_secondary.py` | PASS | [secondary-report.json](../screenshots/secondary-report.json) |
 | `scripts/e2e_pwa.py`（生产预览） | PASS | 支持 offline reload；见下方说明和报告 |
 | `scripts/e2e_corrupt.py` | PASS | 损坏数据不静默覆盖，原文可下载，清空后回到引导 |
+| `scripts/e2e_v2.py` | PASS | 动作纪录/1RM 走势弹窗、自定义计划创建/启用/编辑/删除、带入训练、休息计时器 |
+
+## v2 追加验证（2026-12-26）
+
+- **动作纪录与进展**：注入 3 条历史卧推（40kg×10、42.5kg×8、45kg×6）→ 统计页出现动作纪录 → 打开「杠铃卧推」进展弹窗 → 显示最佳估算 1RM 54kg、最重一组 45kg、走势图 3 个点、每次训练 3 行
+- **自定义计划**：计划页点「新建自定义计划」→ 名称/简介 → 改两个训练日名为「推日」「拉日」→ 搜索并添加杠铃卧推、哑铃肩推、杠铃划船 → 修改组数 4、次数上限 10 → 保存
+  - 自动计算部位重点为「胸、肩」和「背」
+  - 计划详情出现「编辑计划」「删除计划」「设为当前计划」
+- **启用**：安排训练日对话框默认 2 天（Mon/Thu）→ 改成包含今天的 2 天 → 开始这个计划 → 当前计划卡片显示「我的推拉计划」→ 日历的今日建议显示「今日计划 · 我的推拉计划 · 拉日」→ 开始今日训练时正确带入「杠铃划船」
+- **休息计时器**：训练编辑页底部出现 `60 秒 / 90 秒 / 120 秒` → 点 60 秒 → 倒计时 1:00 → 点 +30 秒仍运行 → 点结束回到预设按钮
+- **编辑/删除自定义计划**：改名为「我的推拉计划 2.0」→ 保存后名称更新且 activePlan 保留（训练日 id 未变）→ 删除计划后 customPlans 为空、activePlan 清空、回到计划列表
+- **回归**：重跑 `e2e_flow.py`、`e2e_secondary.py`、`e2e_corrupt.py`、`e2e_pwa.py` 全部 PASS；`tsc --noEmit` 与生产构建 PASS
+- **存储校验新增测试**：自定义计划 id 冲突、重点与动作不一致、空动作日、错误组数/次数、activePlan 训练日数量不符均被拒绝；旧版无 `customPlans` 的状态可正常读取
+
+v2 截图：[50-v2-progress-modal](../screenshots/50-v2-progress-modal.png)、[51-v2-custom-plan-editor](../screenshots/51-v2-custom-plan-editor.png)、[52-v2-custom-plan-detail](../screenshots/52-v2-custom-plan-detail.png)、[53-v2-custom-plan-calendar](../screenshots/53-v2-custom-plan-calendar.png)、[54-v2-rest-timer](../screenshots/54-v2-rest-timer.png)
 
 ## 已实际走过的流程（Chromium 手机视口）
 

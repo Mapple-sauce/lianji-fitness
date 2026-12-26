@@ -7,8 +7,9 @@ import type {
   WeekdayKey,
 } from '../types'
 import { BODY_PART_BY_ID, CORE_PARTS } from '../data/bodyParts'
-import { PLAN_BY_ID, getPlanDay } from '../data/plans'
+import { getPlanDay } from '../data/plans'
 import { addDays, daysBetween, formatShortDate, weekdayOf } from './date'
+import { getPlanTemplate } from './planCatalog'
 import { getLastBodyPartDate } from './stats'
 
 export interface PlanDayForDate {
@@ -22,11 +23,15 @@ export interface NextPlanDay {
 }
 
 /** The template + plan day scheduled on a local date, only from startedOn onward. */
-export function getPlanDayForDate(activePlan: ActivePlan | null, date: string): PlanDayForDate | null {
+export function getPlanDayForDate(
+  activePlan: ActivePlan | null,
+  date: string,
+  customPlans: PlanTemplate[] = [],
+): PlanDayForDate | null {
   if (!activePlan || date < activePlan.startedOn) return null
   const dayId = activePlan.weekdayToPlanDay[String(weekdayOf(date)) as WeekdayKey]
   if (!dayId) return null
-  const plan = PLAN_BY_ID[activePlan.planId]
+  const plan = getPlanTemplate(activePlan.planId, customPlans)
   if (!plan) return null
   const day = getPlanDay(plan, dayId)
   if (!day) return null
@@ -34,12 +39,16 @@ export function getPlanDayForDate(activePlan: ActivePlan | null, date: string): 
 }
 
 /** Nearest scheduled plan day strictly after afterDate (and never before startedOn). */
-export function getNextPlanDay(activePlan: ActivePlan | null, afterDate: string): NextPlanDay | null {
+export function getNextPlanDay(
+  activePlan: ActivePlan | null,
+  afterDate: string,
+  customPlans: PlanTemplate[] = [],
+): NextPlanDay | null {
   if (!activePlan) return null
   const from = afterDate < activePlan.startedOn ? addDays(activePlan.startedOn, -1) : afterDate
   for (let offset = 1; offset <= 7; offset += 1) {
     const date = addDays(from, offset)
-    const match = getPlanDayForDate(activePlan, date)
+    const match = getPlanDayForDate(activePlan, date, customPlans)
     if (match) return { date, day: match.day }
   }
   return null
@@ -79,7 +88,7 @@ export type TodaySuggestion =
 export function getTodaySuggestion(state: AppState, today: string): TodaySuggestion {
   const activePlan = state.activePlan
   if (activePlan && today >= activePlan.startedOn) {
-    const todayPlan = getPlanDayForDate(activePlan, today)
+    const todayPlan = getPlanDayForDate(activePlan, today, state.customPlans)
     if (todayPlan) {
       return {
         kind: 'plan',
@@ -90,7 +99,7 @@ export function getTodaySuggestion(state: AppState, today: string): TodaySuggest
         done: state.workouts.some((workout) => workout.date === today),
       }
     }
-    const next = getNextPlanDay(activePlan, today)
+    const next = getNextPlanDay(activePlan, today, state.customPlans)
     return {
       kind: 'rest',
       title: '今天是休息日',
