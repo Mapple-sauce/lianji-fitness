@@ -49,6 +49,24 @@ npm test           # vitest：98 个纯逻辑单元测试
 
 `dist/` 是纯静态文件：`index.html`、JS/CSS、字体、`manifest.webmanifest`、`sw.js`、图标。任何 HTTPS 静态托管都可以直接用。
 
+## 电脑端直接调试
+
+不要在电脑上打开 Pinggy 临时地址——它只是给手机用的临时 HTTPS，过期或网络受限时会 `ERR_CONNECTION_CLOSED`。
+
+直接用本机地址：
+
+- **开发调试（热更新，推荐改代码时用）**：<http://127.0.0.1:5173>，或运行 `npm run dev` / `npm run dev:desktop`（自动开浏览器）
+- **生产构建预览（测 PWA / 离线和真实构建）**：<http://127.0.0.1:4173>，或运行 `npm run preview` / `npm run preview:desktop`
+
+Chrome 调试步骤：
+
+1. 打开 <http://127.0.0.1:5173>（电脑本机，不依赖外网）
+2. `F12` 打开 DevTools → `Ctrl+Shift+M` 切到手机设备栏 → 选 390×844 左右尺寸
+3. `Console` 看运行错误；`Network` 切 Offline 测试断网；`Application → Service Workers` 看离线缓存（4173 预览）
+4. 改完代码保存，5173 热更新会自动刷新；`npm test` 跑单元测试，`npm run build` 检查类型与生产构建
+
+本地地址只监听 `127.0.0.1`，不需要网络，也不需要隧道。手机 Debug 时才用 HTTPS 隧道。
+
 ## 测试与验证
 
 - `npm test`：日期/统计/建议/存储校验/训练草稿/自定义计划/进展计算等 98 个单元测试（10 个测试文件）
