@@ -9,8 +9,8 @@
   },
   "workouts": [
     {
-      "id": "23a49a4b-ad56-4d32-8058-dac18a9901fd",
-      "date": "2026-12-26",
+      "id": "27d968c8-a5f3-40c1-9130-82942df2ca05",
+      "date": "2026-12-27",
       "bodyParts": [
         "legs",
         "chest",
@@ -96,29 +96,29 @@
           ]
         }
       ],
-      "createdAt": "2026-12-26T14:44:35.802Z",
-      "updatedAt": "2026-12-26T14:44:38.191Z",
+      "createdAt": "2026-12-27T14:21:22.524Z",
+      "updatedAt": "2026-12-27T14:21:25.216Z",
       "planDayId": "beginner-fullbody-c"
     },
     {
-      "id": "64823d11-b04e-4165-bdb0-6d33ca7c9ced",
-      "date": "2026-12-25",
+      "id": "26d99f8f-c6ed-44c2-b952-0f3b6c709c40",
+      "date": "2026-12-26",
       "bodyParts": [
         "chest"
       ],
       "exercises": [],
-      "createdAt": "2026-12-26T14:44:38.715Z",
-      "updatedAt": "2026-12-26T14:44:41.279Z"
+      "createdAt": "2026-12-27T14:21:25.663Z",
+      "updatedAt": "2026-12-27T14:21:28.164Z"
     }
   ],
   "activePlan": {
     "planId": "beginner-fullbody",
-    "startedOn": "2026-12-26",
+    "startedOn": "2026-12-27",
     "weekdayToPlanDay": {
+      "0": "beginner-fullbody-c",
       "3": "beginner-fullbody-a",
-      "5": "beginner-fullbody-b",
-      "6": "beginner-fullbody-c"
+      "5": "beginner-fullbody-b"
     }
   },
-  "exportedAt": "2026-12-26T14:44:44.079Z"
+  "exportedAt": "2026-12-27T14:21:30.823Z"
 }

@@ -4,6 +4,7 @@ import { BODY_PARTS, BODY_PART_BY_ID } from '../data/bodyParts'
 import { EXERCISE_BY_ID } from '../data/exercises'
 import { getPlanExercise, lastPerformanceSummary } from '../data/plans'
 import { getProgressionHint } from '../lib/recommend'
+import { DEFAULT_REST_SECONDS } from '../lib/rest'
 import { getLastExerciseEntry } from '../lib/stats'
 import {
   draftWithExercise,
@@ -44,6 +45,7 @@ export function WorkoutEditor({
   today,
   workouts,
   customPlans = [],
+  restSeconds = DEFAULT_REST_SECONDS,
   onSave,
   onDelete,
   onClose,
@@ -53,6 +55,7 @@ export function WorkoutEditor({
   today: string
   workouts: Workout[]
   customPlans?: PlanTemplate[]
+  restSeconds?: number
   onSave: (draft: Workout) => void
   onDelete: (workoutId: string) => void
   onClose: () => void
@@ -213,8 +216,9 @@ export function WorkoutEditor({
     }))
   }
 
-  const restSeconds = restEndsAt === null ? 0 : Math.max(0, Math.ceil((restEndsAt - nowMs) / 1000))
-  const restDisplay = `${Math.floor(restSeconds / 60)}:${String(restSeconds % 60).padStart(2, '0')}`
+  const restRemainingSeconds =
+    restEndsAt === null ? 0 : Math.max(0, Math.ceil((restEndsAt - nowMs) / 1000))
+  const restDisplay = `${Math.floor(restRemainingSeconds / 60)}:${String(restRemainingSeconds % 60).padStart(2, '0')}`
 
   return (
     <div className="screen-overlay">
@@ -540,11 +544,9 @@ export function WorkoutEditor({
               <>
                 <span className="rest-kicker">{restMessage ?? '组间休息'}</span>
                 <div className="rest-presets">
-                  {[60, 90, 120].map((seconds) => (
-                    <button key={seconds} type="button" onClick={() => startRest(seconds)}>
-                      {seconds} 秒
-                    </button>
-                  ))}
+                  <button type="button" className="rest-start" onClick={() => startRest(restSeconds)}>
+                    开始 {restSeconds} 秒
+                  </button>
                 </div>
               </>
             )}

@@ -203,13 +203,13 @@ def main():
 
             # ---- rest timer ----
             expect(page.locator(".rest-dock")).to_be_visible()
-            page.locator(".rest-presets").get_by_role("button", name="60 秒").click()
+            page.locator(".rest-presets").get_by_role("button", name="开始 90 秒").click()
             expect(page.locator(".rest-countdown")).to_be_visible()
-            assert page.locator(".rest-countdown").inner_text().strip() in ("1:00", "0:59", "0:58")
+            assert page.locator(".rest-countdown").inner_text().strip() in ("1:30", "1:29", "1:28")
             shot(page, "54-v2-rest-timer")
             page.get_by_role("button", name="+30 秒").click()
             page.wait_for_timeout(300)
-            assert page.locator(".rest-countdown").inner_text().strip() in ("1:29", "1:28", "1:30", "0:59")
+            assert page.locator(".rest-countdown").inner_text().strip() in ("2:00", "1:59", "1:58")
             page.get_by_role("button", name="结束", exact=True).click()
             expect(page.locator(".rest-presets")).to_be_visible()
             log("rest timer starts, counts down and stops")

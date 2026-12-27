@@ -4,6 +4,7 @@ import { PLAN_BY_ID } from './data/plans'
 import { downloadTextFile } from './lib/download'
 import { buildWeekdayMap } from './lib/recommend'
 import { getPlanTemplate } from './lib/planCatalog'
+import { getRestSeconds } from './lib/rest'
 import { todayKey } from './lib/date'
 import {
   clearStoredState,
@@ -271,6 +272,11 @@ export function App() {
     setState((prev) => (prev ? { ...prev, profile } : prev))
   }
 
+  function saveRestSeconds(seconds: number) {
+    setState((prev) => (prev ? { ...prev, restSeconds: seconds } : prev))
+    notify(`组间休息已设为 ${seconds} 秒`, 'success')
+  }
+
   function saveCustomPlan(plan: PlanTemplate) {
     if (!current) return
     const wasActive = current.activePlan?.planId === plan.id
@@ -346,6 +352,7 @@ export function App() {
           <MeScreen
             state={current}
             onSaveProfile={saveProfile}
+            onSaveRestSeconds={saveRestSeconds}
             onImport={(next) => {
               setState(next)
             }}
@@ -373,6 +380,7 @@ export function App() {
           today={today}
           workouts={current.workouts}
           customPlans={current.customPlans}
+          restSeconds={getRestSeconds(current)}
           onSave={saveWorkout}
           onDelete={deleteWorkout}
           onClose={() => setEditor(null)}

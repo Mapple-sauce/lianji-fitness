@@ -1,10 +1,10 @@
 {
   "steps": [
     "screenshot: 01-onboarding-welcome",
-    "browser today=2026-12-26 js_weekday=6",
+    "browser today=2026-12-27 js_weekday=0",
     "screenshot: 02-onboarding-questions",
     "screenshot: 03-onboarding-recommend",
-    "chosen weekdays=[3, 5, 6], expected today plan day=全身 C",
+    "chosen weekdays=[3, 5, 0], expected today plan day=全身 C",
     "screenshot: 04-onboarding-days",
     "screenshot: 05-calendar-today-plan",
     "screenshot: 06-workout-editor",
@@ -21,7 +21,7 @@
     "screenshot: 13-plans",
     "screenshot: 14-plan-detail",
     "screenshot: 15-me",
-    "exported backup: fitness-backup-2026-12-26.json (workouts=2)",
+    "exported backup: fitness-backup-2026-12-27.json (workouts=2)",
     "invalid import toast: 导入失败：文件不是有效的 JSON",
     "screenshot: 16-me-invalid-import",
     "screenshot: 17-calendar-after-reload",
@@ -85,8 +85,8 @@
         "iw": 390
       }
     },
-    "today": "2026-12-26",
-    "download": "fitness-backup-2026-12-26.json"
+    "today": "2026-12-27",
+    "download": "fitness-backup-2026-12-27.json"
   },
   "ok": true
 }

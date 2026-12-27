@@ -1,6 +1,6 @@
 # 验收记录
 
-- 日期：2026-12-26
+- 日期：2026-12-27
 - 验收设备：Android 为主要目标；浏览器用 Chromium（390×844 手机视口、DPR 2、zh-CN、Asia/Shanghai、触屏）验证
 - 设计文档：[2026-12-25-fitness-app-design.md](superpowers/specs/2026-12-25-fitness-app-design.md)
 
@@ -8,7 +8,7 @@
 
 | 检查 | 结果 | 证据 |
 |---|---|---|
-| 单元测试 `npm test` | 12 个测试文件、105 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿、自定义计划、进展计算、动作改名、扩充动作库 |
+| 单元测试 `npm test` | 14 个测试文件、110 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿、自定义计划、进展计算、动作改名、扩充动作库、组间休息设置 |
 | TypeScript + 生产构建 `npm run build` | 通过 | `dist/` 含 `index.html`、JS/CSS、字体、`manifest.webmanifest`、`sw.js`、3 个 PNG 图标 |
 | `scripts/e2e_flow.py` | PASS | [e2e-report.json](../screenshots/e2e-report.json) |
 | `scripts/e2e_secondary.py` | PASS | [secondary-report.json](../screenshots/secondary-report.json) |
@@ -17,6 +17,17 @@
 | `scripts/e2e_v2.py` | PASS | 动作纪录/1RM 走势弹窗、自定义计划创建/启用/编辑/删除、带入训练、休息计时器 |
 | `scripts/e2e_v3.py` | PASS | 两套三分化计划、复制并编辑内置计划、月度日程、动作改名和改组数保存 |
 | `scripts/e2e_v4.py` | PASS | 月历优先布局、点日期→选胸→自动筛选胸部动作→坐姿推胸 30kg×4 组、桌面双栏月历 |
+| `scripts/e2e_v5.py` | PASS | 「我的」组间休息设置：±15 秒、快捷值、立即保存；训练页按 120 秒倒计时；+30/结束；刷新保留 |
+
+## v5 追加验证（2026-12-27）
+
+- **设置入口**：「我的」页新增「组间休息」卡片，显示当前默认秒数（旧数据缺省时显示 90 秒）
+- **调整**：点 +15 秒：90 → 105，立即写入 state；点 −15 秒：105 → 90；点快捷 120 秒：120，`aria-pressed=true`；保存后 state.restSeconds=120
+- **倒计时联动**：进入今天的训练编辑页，底部显示「开始 120 秒」按钮 → 点击后倒计时约 2:00 → 点 +30 秒后剩余约 2:30 → 点结束回到重新开始按钮
+- **持久化**：刷新页面后 state.restSeconds 仍为 120，「我的」页仍显示 120；旧备份无该字段时可用，默认 90
+- **校验**：新增单测覆盖 15–600 秒整数范围、非法值拒绝、±15 秒边界限制、旧状态缺省默认；存储校验允许缺省并拒绝 5、601、90.5
+- **回归**：`npm test` 110 项 / 14 文件通过；`npm run build`；`e2e_flow.py`、`e2e_secondary.py`、`e2e_v2.py`（已更新为默认 90 秒）、`e2e_v3.py`、`e2e_v4.py`、`e2e_v5.py`、`e2e_corrupt.py`、`e2e_pwa.py` 全部 PASS
+- **截图**：[80-v5-rest-setting-default](../screenshots/80-v5-rest-setting-default.png)、[81-v5-rest-setting-120](../screenshots/81-v5-rest-setting-120.png)、[82-v5-rest-timer-120](../screenshots/82-v5-rest-timer-120.png)
 
 ## v4 追加验证（2026-12-26）
 

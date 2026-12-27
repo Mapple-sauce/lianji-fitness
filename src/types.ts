@@ -64,6 +64,8 @@ export interface AppState {
   activePlan: ActivePlan | null
   /** User-created plans; absent in exports made before the v2 plan builder. */
   customPlans?: PlanTemplate[]
+  /** Default rest length in seconds; absent means the 90-second default. */
+  restSeconds?: number
 }
 
 export type ExerciseEquipment = 'barbell' | 'dumbbell' | 'machine' | 'bodyweight' | 'other'

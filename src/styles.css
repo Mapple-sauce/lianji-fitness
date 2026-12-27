@@ -4048,3 +4048,129 @@ textarea:focus-visible {
   font-size: 11px;
   line-height: 1.6;
 }
+
+/* ---------- v5: configurable default rest time ---------- */
+
+.rest-presets .rest-start {
+  padding: 8px 15px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--card);
+}
+
+.rest-presets .rest-start:hover {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+  color: var(--card);
+}
+
+.rest-setting-big {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 2px;
+  color: var(--accent-deep);
+  font-family: var(--font-num);
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.rest-setting-big small {
+  margin-left: 3px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.rest-setting-stepper {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+
+.rest-step-btn {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rest-step-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--card);
+}
+
+.rest-step-btn:disabled {
+  opacity: 0.35;
+}
+
+.rest-setting-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 100px;
+}
+
+.rest-setting-readout span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.rest-setting-readout strong {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-family: var(--font-num);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rest-setting-readout small {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.rest-setting-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.rest-setting-preset {
+  min-height: 38px;
+  padding: 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: var(--font-num);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.rest-setting-preset:hover {
+  border-color: var(--ink);
+}
+
+.rest-setting-preset.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--lime);
+}

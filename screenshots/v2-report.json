@@ -1,6 +1,6 @@
 {
   "steps": [
-    "seeded 3 historical bench workouts; today=2026-12-26",
+    "seeded 3 historical bench workouts; today=2026-12-27",
     "screenshot: 50-v2-progress-modal",
     "progress modal shows 3 points and best e1RM 54kg",
     "screenshot: 51-v2-custom-plan-editor",

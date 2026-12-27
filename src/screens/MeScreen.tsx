@@ -3,6 +3,14 @@ import type { AppState, Profile } from '../types'
 import { DEFAULT_PROFILE } from '../data/options'
 import { downloadTextFile } from '../lib/download'
 import { exportStateFile, parseImportedState } from '../lib/storage'
+import {
+  MAX_REST_SECONDS,
+  MIN_REST_SECONDS,
+  REST_SECOND_PRESETS,
+  REST_SECONDS_STEP,
+  getRestSeconds,
+  stepRestSeconds,
+} from '../lib/rest'
 import { ProfileFields } from '../components/ProfileFields'
 import { Icon } from '../components/Icon'
 
@@ -16,12 +24,14 @@ export type Notify = (message: string, tone?: 'info' | 'success' | 'error') => v
 export function MeScreen({
   state,
   onSaveProfile,
+  onSaveRestSeconds,
   onImport,
   onReset,
   notify,
 }: {
   state: AppState
   onSaveProfile: (profile: Profile) => void
+  onSaveRestSeconds: (seconds: number) => void
   onImport: (next: AppState) => void
   onReset: () => void
   notify: Notify
@@ -99,6 +109,7 @@ export function MeScreen({
   }
 
   const value = state.profile ?? draft
+  const restSeconds = getRestSeconds(state)
 
   return (
     <div className="page-page">
@@ -139,10 +150,69 @@ export function MeScreen({
         )}
       </section>
 
+      <section className="card settings-card rest-settings-card" aria-label="组间休息时间">
+        <div className="settings-card-head">
+          <div>
+            <p className="eyebrow">02 / 组间休息</p>
+            <h2 className="section-title">每两组之间，歇多久？</h2>
+          </div>
+          <span className="rest-setting-big" aria-hidden="true">
+            {restSeconds}
+            <small>秒</small>
+          </span>
+        </div>
+        <p className="settings-copy">
+          训练记录页的休息按钮会使用这个默认时间；倒计时中还可以临时加 30 秒。
+        </p>
+        <div className="rest-setting-stepper">
+          <button
+            type="button"
+            className="rest-step-btn"
+            aria-label="组间休息减少 15 秒"
+            disabled={restSeconds <= MIN_REST_SECONDS}
+            onClick={() => onSaveRestSeconds(stepRestSeconds(restSeconds, -REST_SECONDS_STEP))}
+          >
+            −15 秒
+          </button>
+          <div className="rest-setting-readout">
+            <span>默认休息</span>
+            <strong>
+              {restSeconds}
+              <small>秒</small>
+            </strong>
+          </div>
+          <button
+            type="button"
+            className="rest-step-btn"
+            aria-label="组间休息增加 15 秒"
+            disabled={restSeconds >= MAX_REST_SECONDS}
+            onClick={() => onSaveRestSeconds(stepRestSeconds(restSeconds, REST_SECONDS_STEP))}
+          >
+            +15 秒
+          </button>
+        </div>
+        <div className="rest-setting-presets" role="group" aria-label="快速选择组间休息时间">
+          {REST_SECOND_PRESETS.map((seconds) => (
+            <button
+              key={seconds}
+              type="button"
+              className={`rest-setting-preset${restSeconds === seconds ? ' is-active' : ''}`}
+              aria-pressed={restSeconds === seconds}
+              onClick={() => onSaveRestSeconds(seconds)}
+            >
+              {seconds} 秒
+            </button>
+          ))}
+        </div>
+        <p className="fine-print">
+          可调范围 {MIN_REST_SECONDS}–{MAX_REST_SECONDS} 秒；改动会立即保存，并随备份一起导出。
+        </p>
+      </section>
+
       <section className="card settings-card install-card">
         <div className="settings-card-head">
           <div>
-            <p className="eyebrow">02 / 安装到手机</p>
+            <p className="eyebrow">03 / 安装到手机</p>
             <h2 className="section-title">把练记放到主屏幕</h2>
           </div>
           <Icon name="download" size={24} />
@@ -172,7 +242,7 @@ export function MeScreen({
       <section className="card settings-card">
         <div className="settings-card-head">
           <div>
-            <p className="eyebrow">03 / 数据备份</p>
+            <p className="eyebrow">04 / 数据备份</p>
             <h2 className="section-title">数据只在你这一台手机</h2>
           </div>
           <Icon name="upload" size={24} />
@@ -202,8 +272,8 @@ export function MeScreen({
       <section className="card settings-card">
         <div className="settings-card-head">
           <div>
-            <p className="eyebrow">04 / 关于</p>
-            <h2 className="section-title">练记 · 版本 1.3</h2>
+            <p className="eyebrow">05 / 关于</p>
+            <h2 className="section-title">练记 · 版本 1.4</h2>
           </div>
         </div>
         <p className="settings-copy">

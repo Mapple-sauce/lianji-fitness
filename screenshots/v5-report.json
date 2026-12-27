@@ -1,0 +1,13 @@
+{
+  "steps": [
+    "seeded one workout and an old state without restSeconds",
+    "screenshot: 80-v5-rest-setting-default",
+    "screenshot: 81-v5-rest-setting-120",
+    "rest setting can step +/-15, use presets, and saves immediately (now 120 seconds)",
+    "screenshot: 82-v5-rest-timer-120",
+    "workout rest timer starts from 120 seconds; +30 and stop still work",
+    "120-second setting persists after reload"
+  ],
+  "ok": true,
+  "errors": []
+}

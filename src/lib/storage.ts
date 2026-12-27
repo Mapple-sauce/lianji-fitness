@@ -20,6 +20,7 @@ import { PLAN_BY_ID, getPlanDay } from '../data/plans'
 import { isDateKey, todayKey } from './date'
 import { validateCustomPlanTemplate } from './customPlan'
 import { getPlanTemplate } from './planCatalog'
+import { isValidRestSeconds } from './rest'
 
 export const STORAGE_KEY = 'fitness-record:v1'
 
@@ -242,6 +243,9 @@ export function validateState(value: unknown, today: string = todayKey()): AppSt
   if (!Array.isArray(value.workouts)) fail('数据格式不正确：workouts 不是数组')
   const workouts = value.workouts.map((workout) => validateWorkout(workout, today))
   const customPlans = value.customPlans === undefined ? undefined : validateCustomPlans(value.customPlans)
+  if (value.restSeconds !== undefined && !isValidRestSeconds(value.restSeconds)) {
+    fail('组间休息时间必须是 15–600 秒的整数')
+  }
   const activePlan =
     value.activePlan === null || value.activePlan === undefined
       ? null
@@ -253,6 +257,7 @@ export function validateState(value: unknown, today: string = todayKey()): AppSt
     workouts,
     activePlan,
     ...(customPlans !== undefined ? { customPlans } : {}),
+    ...(value.restSeconds !== undefined ? { restSeconds: value.restSeconds } : {}),
   }
 }
 
