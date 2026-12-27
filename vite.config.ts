@@ -2,7 +2,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Local builds stay at /. GitHub Actions sets LIANJI_BASE=/<repo>/ for Pages.
+const configuredBase = process.env.LIANJI_BASE ?? '/'
+const base = configuredBase.endsWith('/') ? configuredBase : `${configuredBase}/`
+
 export default defineConfig({
+  base,
   // Temporary HTTPS tunnels used to open the built PWA on the phone.
   // Vite rejects unknown Host headers by default (DNS rebinding protection).
   server: {
@@ -21,16 +26,16 @@ export default defineConfig({
         short_name: '练记',
         description: '把每一次训练，记成看得见的进步。',
         lang: 'zh-CN',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         orientation: 'portrait',
         theme_color: '#F4EFE4',
         background_color: '#F4EFE4',
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
+          { src: `${base}icons/icon-512.png`, sizes: '512x512', type: 'image/png' },
+          { src: `${base}icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {

@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "screenshots"
 OUT.mkdir(exist_ok=True)
 URL = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:4173"
+_parsed_url = urlparse(URL)
+ORIGIN = f"{_parsed_url.scheme}://{_parsed_url.netloc}"
+BASE_PATH = _parsed_url.path if _parsed_url.path.endswith("/") else f"{_parsed_url.path}/"
+URL = ORIGIN + BASE_PATH
 REPORT = {"steps": []}
 CONSOLE_ERRORS = []
 REQUEST_URLS = []
@@ -70,19 +74,19 @@ def main():
             # Manifest checks.
             manifest = page.evaluate(
                 """async () => {
-                    const r = await fetch('/manifest.webmanifest');
+                    const r = await fetch(new URL('manifest.webmanifest', document.baseURI));
                     return { status: r.status, body: await r.json() };
                 }"""
             )
             data = manifest["body"]
             assert manifest["status"] == 200
             assert data["display"] == "standalone"
-            assert data["start_url"] == "/" and data["scope"] == "/"
+            assert data["start_url"] == BASE_PATH and data["scope"] == BASE_PATH, (data["start_url"], data["scope"], BASE_PATH)
             assert data["name"] and data["short_name"]
             assert len(data["icons"]) >= 2
             icon_sizes = []
             for icon in data["icons"]:
-                response = page.request.get(URL.rstrip("/") + icon["src"])
+                response = page.request.get(ORIGIN + icon["src"])
                 assert response.ok, icon
                 image = Image.open(io.BytesIO(response.body()))
                 icon_sizes.append((icon["src"], image.size, icon.get("purpose", "any")))

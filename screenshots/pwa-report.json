@@ -1,6 +1,5 @@
 {
   "steps": [
-    "passed Pinggy visitor warning",
     "loaded production build and skipped onboarding",
     "service worker active and controlling the page",
     "manifest valid with 3 icons",
@@ -43,7 +42,7 @@
     }
   ],
   "origins": [
-    "https://syoee-2409-8a1e-be24-41d0-b096-ded2-f096-e871.free.pinggy.net"
+    "http://127.0.0.1:4173"
   ],
   "ok": true,
   "consoleErrors": []
