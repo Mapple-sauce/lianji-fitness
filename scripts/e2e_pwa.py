@@ -47,7 +47,8 @@ def main():
         page.on("request", lambda request: REQUEST_URLS.append(request.url))
 
         try:
-            page.goto(URL, wait_until="networkidle")
+            # Waiting for "networkidle" is fragile once the SW starts precaching images.
+            page.goto(URL, wait_until="domcontentloaded")
             # Pinggy's free tunnel shows a one-time visitor warning page.
             enter = page.get_by_role("button", name="Enter site")
             if enter.count() > 0:
