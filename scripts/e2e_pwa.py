@@ -125,6 +125,8 @@ def main():
             page.screenshot(path=str(OUT / "20-pwa-offline-calendar.png"), full_page=False)
 
             page.locator(".bottom-nav").get_by_role("button", name="统计").click()
+            # The month view still contains the record if the test crosses midnight into a new week.
+            page.get_by_role("button", name="本月", exact=True).click()
             expect(page.locator(".stat-number").first).to_have_text("1")
             log("offline navigation to stats works")
             page.screenshot(path=str(OUT / "21-pwa-offline-stats.png"), full_page=False)

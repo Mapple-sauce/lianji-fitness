@@ -19,6 +19,16 @@
 | `scripts/e2e_v4.py` | PASS | 月历优先布局、点日期→选胸→自动筛选胸部动作→坐姿推胸 30kg×4 组、桌面双栏月历 |
 | `scripts/e2e_v5.py` | PASS | 「我的」组间休息设置：±15 秒、快捷值、立即保存；训练页按 120 秒倒计时；+30/结束；刷新保留 |
 
+## GitHub Pages 部署验证（2026-12-27）
+
+- 授权并部署的 GitHub 账号：`Mapple-sauce`
+- 公开仓库：<https://github.com/Mapple-sauce/lianji-fitness>
+- 线上 HTTPS 地址：<https://mapple-sauce.github.io/lianji-fitness/>
+- Actions 工作流 `Deploy 练记 to GitHub Pages` 运行成功：build → configure-pages → upload-pages-artifact → deploy-pages 全部 success
+- 线上地址、`manifest.webmanifest`、`registerSW.js`、`sw.js` 均返回 HTTP 200
+- 用线上地址重跑 `scripts/e2e_pwa.py`：通过；Service Worker 控制、manifest 3 个图标、断网重新加载、离线切换统计均正常
+- 部署 base path：`/lianji-fitness/`；本地仍使用 `/`；由 `LIANJI_BASE` 环境变量控制
+
 ## v5 追加验证（2026-12-27）
 
 - **设置入口**：「我的」页新增「组间休息」卡片，显示当前默认秒数（旧数据缺省时显示 90 秒）

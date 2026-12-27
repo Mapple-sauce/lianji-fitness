@@ -32,13 +32,20 @@
 
 ## 在 Android 手机上安装
 
-1. 用 **Android Chrome** 打开交付时给出的 **HTTPS 地址**（需要联网一次）。
-   如果先看到一个 Pinggy 的免费隧道提醒页，点一次 **Enter site** 就能进入练记。
+1. 用 **Android Chrome** 打开固定 HTTPS 地址：**<https://mapple-sauce.github.io/lianji-fitness/>**（首次需要联网一次）。这是 GitHub Pages，不需要家里的电脑开着。
 2. 点浏览器右上角 **⋮** → **「安装应用」** 或 **「添加到主屏幕」** → 确认。
 3. 回到桌面点「练记」图标：全屏打开、断网也能用。
 4. 首次加载会缓存全部资源。安装后数据存在手机的浏览器本地；**清理浏览器站点数据/卸载会丢失数据**，请先用「我的 → 导出备份」。
 
-> PWA 的安装和离线能力需要 HTTPS（或 localhost）。用普通局域网 HTTP 地址只能浏览，不能安装。聊天里给的是临时 HTTPS 地址；长期使用建议部署到任一 HTTPS 静态托管（把 `dist/` 整个目录上传即可，无需服务端）。本地服务器地址只在运行期间有效。
+> PWA 的安装和离线能力需要 HTTPS（或 localhost）。用普通局域网 HTTP 地址只能浏览，不能安装。当前固定 HTTPS 地址由 GitHub Pages 提供；临时隧道地址会过期，不能作为长期入口。
+
+### GitHub Pages 部署
+
+- 线上地址：<https://mapple-sauce.github.io/lianji-fitness/>
+- 源码仓库：<https://github.com/Mapple-sauce/lianji-fitness>
+- 触发方式：推送到 `main`（或手动运行 Actions 里的 `Deploy 练记 to GitHub Pages`）
+- 工作流：`.github/workflows/deploy-pages.yml` → `npm ci` → 用 `LIANJI_BASE=/<仓库名>/` 构建 → 上传 `dist/` → 部署 Pages
+- 仓库为公开仓库；源码不含任何真实用户训练数据（数据只在每台手机的浏览器 localStorage 里）
 
 ### 蜂窝数据 / 长期使用
 
