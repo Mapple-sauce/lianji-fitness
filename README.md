@@ -46,9 +46,9 @@
 
 ```powershell
 npm install
-npm run dev        # http://127.0.0.1:5173 开发预览
+npm run dev        # 开发预览：http://127.0.0.1:5173，或手机访问 http://<电脑局域网 IP>:5173
 npm run build      # tsc --noEmit && vite build，输出 dist/
-npm run preview    # 生产构建预览，默认 http://127.0.0.1:4173
+npm run preview    # 生产构建预览：http://127.0.0.1:4173，或手机访问 http://<电脑局域网 IP>:4173
 npm test           # vitest：105 个纯逻辑单元测试
 ```
 
@@ -70,7 +70,19 @@ Chrome 调试步骤：
 3. `Console` 看运行错误；`Network` 切 Offline 测试断网；`Application → Service Workers` 看离线缓存（4173 预览）
 4. 改完代码保存，5173 热更新会自动刷新；`npm test` 跑单元测试，`npm run build` 检查类型与生产构建
 
-本地地址只监听 `127.0.0.1`，不需要网络，也不需要隧道。手机 Debug 时才用 HTTPS 隧道。
+电脑自己用 `127.0.0.1`（或 `localhost`）；这个地址只代表当前电脑。手机 Debug 时才用下面的局域网地址或 HTTPS 隧道。
+
+## 手机访问（同一 Wi-Fi）
+
+**手机不能打开 `http://127.0.0.1:4173`**——在手机上，`127.0.0.1` 指的是手机自己，不是电脑。应该用电脑的局域网 IP：
+
+- 当前电脑局域网 IP：`192.168.1.248`（路由器重启后可能变化；可用 `ipconfig` 或 `Get-NetIPAddress -AddressFamily IPv4` 查看）
+- **手机生产预览：<http://192.168.1.248:4173>**
+- 手机开发调试：<http://192.168.1.248:5173>
+
+`npm run dev` / `npm run preview` 已改为监听 `0.0.0.0`，所以同一 Wi-Fi 下的手机可以访问。若手机仍打不开：确认手机和电脑在同一 Wi-Fi/路由器；Windows 防火墙允许 Node.js（本机已有 Node.js 入站规则）；路由器没有开启「AP 隔离 / 访客网络隔离」；手机浏览器用 Android Chrome 直接打开 IP 地址。
+
+注意：这是 HTTP 局域网地址，可以浏览和记录训练，但 **PWA 安装和 Service Worker 离线需要 HTTPS**；需要在手机安装（添加到主屏幕）时，请用 HTTPS 隧道或把 `dist/` 部署到静态托管。手机通过这个地址写入的数据存在手机自己的浏览器里，不会自动与电脑同步；要迁移请用「我的 → 导出备份 / 导入备份」。
 
 ## 测试与验证
 

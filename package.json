@@ -4,10 +4,10 @@
   "version": "0.4.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite --host 0.0.0.0",
     "dev:desktop": "vite --host 127.0.0.1 --port 5173 --open",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1",
+    "preview": "vite preview --host 0.0.0.0",
     "preview:desktop": "vite preview --host 127.0.0.1 --port 4173 --open",
     "test": "vitest run",
     "test:watch": "vitest"
