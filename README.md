@@ -40,6 +40,16 @@
 
 > PWA 的安装和离线能力需要 HTTPS（或 localhost）。用普通局域网 HTTP 地址只能浏览，不能安装。聊天里给的是临时 HTTPS 地址；长期使用建议部署到任一 HTTPS 静态托管（把 `dist/` 整个目录上传即可，无需服务端）。本地服务器地址只在运行期间有效。
 
+### 蜂窝数据 / 长期使用
+
+出门在健身房用蜂窝数据时，手机需要一个**公网可达的 HTTPS 地址**；`127.0.0.1` 和局域网 IP 都只在家里有效。最省事的长期方案是把 `dist/` 部署到任意 HTTPS 静态托管（不需要后端）：
+
+- Cloudflare Pages / Netlify / Vercel / GitHub Pages 都可以；上传整个 `dist/` 目录即可
+- 也可以直接上传项目根目录的 `lianji-pwa-dist.zip`（里面就是 `dist/` 的内容）
+- 用 Android Chrome 打开这个固定 HTTPS 地址 → 安装应用 → 回到桌面打开；首次加载后 Service Worker 会缓存全部资源，之后在健身房断网也能记录
+
+Pinggy / Cloudflare quick tunnel 这类临时 HTTPS 地址只适合马上装到手机测试：地址会变、依赖家里的电脑开机；**长期记录请使用固定域名的静态托管**，因为浏览器本地数据按域名分开保存，换域名不会自动带着旧数据走。换地址前记得「我的 → 导出备份」。
+
 ## 本地运行
 
 要求：Node.js 20+（本机使用 Node 24）、npm。
