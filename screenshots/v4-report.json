@@ -1,6 +1,6 @@
 {
   "steps": [
-    "seeded empty state; today=2026-12-27; target date=2026-12-10",
+    "seeded empty state; today=2026-12-28; target date=2026-12-10",
     "screenshot: 70-v4-month-first-mobile",
     "month calendar is now the first main card and the whole grid fits in the first 390x844 screen",
     "screenshot: 71-v4-chest-exercise-filter",

@@ -198,7 +198,9 @@ def main():
             page.get_by_role("button", name="开始今日训练").click()
             expect(page.locator(".editor-screen")).to_be_visible()
             expect(page.locator(".plan-context")).to_contain_text("来自计划 · 我的推拉计划 / " + mapped_day["name"])
-            expect(page.locator(".exercise-card").first).to_contain_text("杠铃划船")
+            first_exercise_id = mapped_day["exercises"][0]["exerciseId"]
+            first_exercise_name = {"barbell-bench-press": "杠铃卧推", "barbell-row": "杠铃划船"}[first_exercise_id]
+            expect(page.locator(".exercise-card").first).to_contain_text(first_exercise_name)
             log("custom plan prefill works in WorkoutEditor")
 
             # ---- rest timer ----

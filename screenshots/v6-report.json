@@ -1,0 +1,11 @@
+{
+  "steps": [
+    "opened today's workout in the editor",
+    "screenshot: 90-v6-exercise-guide",
+    "guide modal shows two local images, cue, three steps, breathing, mistakes and CC credit",
+    "screenshot: 91-v6-exercise-guide-source",
+    "single-image guide and close button work too"
+  ],
+  "ok": true,
+  "errors": []
+}

@@ -122,6 +122,17 @@ def main():
             assert len(state["workouts"]) == 1
             assert "chest" in state["workouts"][0]["bodyParts"]
             log("offline reload works and the record is still present")
+            guide_image = page.evaluate(
+                """async () => {
+                    const r = await fetch(new URL('exercise-guides/barbell-bench-press-1.webp', document.baseURI));
+                    const b = await r.blob();
+                    return { status: r.status, type: r.headers.get('content-type') || '', bytes: b.size };
+                }"""
+            )
+            assert guide_image["status"] == 200, guide_image
+            assert guide_image["type"].startswith("image/webp"), guide_image
+            assert guide_image["bytes"] > 1000, guide_image
+            log("offline exercise-guide image is served from the precache")
             page.screenshot(path=str(OUT / "20-pwa-offline-calendar.png"), full_page=False)
 
             page.locator(".bottom-nav").get_by_role("button", name="统计").click()

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import type { PlanTemplate, Workout } from '../types'
 import { BODY_PARTS, BODY_PART_BY_ID } from '../data/bodyParts'
 import { EXERCISE_BY_ID } from '../data/exercises'
+import { getExerciseGuide } from '../data/exerciseGuides'
 import { getPlanExercise, lastPerformanceSummary } from '../data/plans'
 import { getProgressionHint } from '../lib/recommend'
 import { DEFAULT_REST_SECONDS } from '../lib/rest'
@@ -13,6 +14,7 @@ import {
   validateWorkoutDraft,
 } from '../lib/workoutDraft'
 import { ExercisePicker } from './ExercisePicker'
+import { ExerciseGuideModal } from './ExerciseGuideModal'
 import { Icon } from './Icon'
 
 function cloneSets(sets: { weightKg: number | null; reps: number }[]) {
@@ -62,6 +64,7 @@ export function WorkoutEditor({
 }) {
   const [draft, setDraft] = useState<Workout>(initial)
   const [pickerOpen, setPickerOpen] = useState(false)
+  const [guideId, setGuideId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [renamingId, setRenamingId] = useState<string | null>(null)
   const [restEndsAt, setRestEndsAt] = useState<number | null>(null)
@@ -325,6 +328,7 @@ export function WorkoutEditor({
                   ? getPlanExercise(planContext.day, entry.exerciseId)
                   : targetForDraft(draft, entry.exerciseId, customPlans)
                 const hint = getProgressionHint(last, target)
+                const guide = getExerciseGuide(entry.exerciseId)
                 return (
                   <article className="exercise-card" key={entry.exerciseId}>
                     <header className="exercise-card-head">
@@ -369,6 +373,16 @@ export function WorkoutEditor({
                                   改名
                                 </button>
                               </>
+                            )}
+                            {guide && (
+                              <button
+                                type="button"
+                                className="exercise-guide-btn"
+                                aria-label={`查看${exercise.name}的动作图解`}
+                                onClick={() => setGuideId(entry.exerciseId)}
+                              >
+                                动作图解
+                              </button>
                             )}
                           </div>
                           <p className="exercise-sub">
@@ -559,6 +573,13 @@ export function WorkoutEditor({
             initialBodyPart={draft.bodyParts.length === 1 ? draft.bodyParts[0] : undefined}
             onPick={addExercise}
             onClose={() => setPickerOpen(false)}
+          />
+        )}
+        {guideId && (
+          <ExerciseGuideModal
+            exerciseId={guideId}
+            displayName={draft.exercises.find((entry) => entry.exerciseId === guideId)?.displayName}
+            onClose={() => setGuideId(null)}
           />
         )}
       </div>

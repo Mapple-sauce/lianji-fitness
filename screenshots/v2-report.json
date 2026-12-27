@@ -1,12 +1,12 @@
 {
   "steps": [
-    "seeded 3 historical bench workouts; today=2026-12-27",
+    "seeded 3 historical bench workouts; today=2026-12-28",
     "screenshot: 50-v2-progress-modal",
     "progress modal shows 3 points and best e1RM 54kg",
     "screenshot: 51-v2-custom-plan-editor",
     "custom plan saved with computed focus parts",
     "screenshot: 52-v2-custom-plan-detail",
-    "custom plan active; today maps to 拉日",
+    "custom plan active; today maps to 推日",
     "screenshot: 53-v2-custom-plan-calendar",
     "custom plan prefill works in WorkoutEditor",
     "screenshot: 54-v2-rest-timer",

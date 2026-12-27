@@ -1,6 +1,6 @@
 # 验收记录
 
-- 日期：2026-12-27
+- 日期：2026-12-28
 - 验收设备：Android 为主要目标；浏览器用 Chromium（390×844 手机视口、DPR 2、zh-CN、Asia/Shanghai、触屏）验证
 - 设计文档：[2026-12-25-fitness-app-design.md](superpowers/specs/2026-12-25-fitness-app-design.md)
 
@@ -8,7 +8,7 @@
 
 | 检查 | 结果 | 证据 |
 |---|---|---|
-| 单元测试 `npm test` | 14 个测试文件、110 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿、自定义计划、进展计算、动作改名、扩充动作库、组间休息设置 |
+| 单元测试 `npm test` | 15 个测试文件、113 项通过 | 日期、统计、建议、存储校验、计划、推荐、训练草稿、自定义计划、进展计算、动作改名、扩充动作库、组间休息设置、动作图解 |
 | TypeScript + 生产构建 `npm run build` | 通过 | `dist/` 含 `index.html`、JS/CSS、字体、`manifest.webmanifest`、`sw.js`、3 个 PNG 图标 |
 | `scripts/e2e_flow.py` | PASS | [e2e-report.json](../screenshots/e2e-report.json) |
 | `scripts/e2e_secondary.py` | PASS | [secondary-report.json](../screenshots/secondary-report.json) |
@@ -18,6 +18,17 @@
 | `scripts/e2e_v3.py` | PASS | 两套三分化计划、复制并编辑内置计划、月度日程、动作改名和改组数保存 |
 | `scripts/e2e_v4.py` | PASS | 月历优先布局、点日期→选胸→自动筛选胸部动作→坐姿推胸 30kg×4 组、桌面双栏月历 |
 | `scripts/e2e_v5.py` | PASS | 「我的」组间休息设置：±15 秒、快捷值、立即保存；训练页按 120 秒倒计时；+30/结束；刷新保留 |
+| `scripts/e2e_v6.py` | PASS | 动作图解弹窗：2 张本地图片加载、动作步骤、呼吸节奏、常见错误、wger 来源与 CC 许可链接；单图模式 |
+
+## v6 追加验证（2026-12-28）
+
+- **图解数据**：58 个常用动作、88 张图，全部从 wger.de 的 CC BY-SA 3.0 / 4.0 图片下载，等比缩小并转为 WebP（共约 2.9 MB）；原始来源、作者、许可完整记录于 [CREDITS.md](../public/exercise-guides/CREDITS.md)
+- **入口**：训练编辑页的每个有图解的动作旁新增「动作图解」按钮，点击打开弹窗（不改动已有训练草稿）
+- **弹窗内容**：动作示意图（1–2 张）、一句话要点、3 步动作步骤、呼吸节奏、常见错误、注意事项、wger/作者/CC 许可来源与 Mayo Clinic/ACE Fitness 参考
+- **E2E**：杠铃卧推显示 2 张图片、3 步、呼吸、错误与 4 个来源链接，本地 WebP 请求成功且 `naturalWidth > 0`；坐姿推胸单图模式可见；关闭可回到编辑页
+- **离线**：`e2e_pwa.py` 增加未联网状态下 `fetch('exercise-guides/barbell-bench-press-1.webp')` 断言，200 + image/webp + 有内容；构建 precache 从 39 项增至 127 项（3776.60 KiB）
+- **回归**：`npm test` 113 项 / 15 文件通过；`npm run build`；全部 8 个旧流程 + `e2e_v6.py` 重跑；线上 GitHub Pages 更新后再次通过线上 PWA 检查
+- **截图**：[90-v6-exercise-guide](../screenshots/90-v6-exercise-guide.png)、[91-v6-exercise-guide-source](../screenshots/91-v6-exercise-guide-source.png)
 
 ## GitHub Pages 部署验证（2026-12-27）
 

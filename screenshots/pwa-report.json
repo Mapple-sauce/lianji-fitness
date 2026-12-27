@@ -5,12 +5,13 @@
     "manifest valid with 3 icons",
     "CDP installability check completed",
     "offline reload works and the record is still present",
+    "offline exercise-guide image is served from the precache",
     "offline navigation to stats works"
   ],
   "controller": true,
   "icons": [
     {
-      "src": "/lianji-fitness/icons/icon-192.png",
+      "src": "/icons/icon-192.png",
       "size": [
         192,
         192
@@ -18,7 +19,7 @@
       "purpose": "any"
     },
     {
-      "src": "/lianji-fitness/icons/icon-512.png",
+      "src": "/icons/icon-512.png",
       "size": [
         512,
         512
@@ -26,7 +27,7 @@
       "purpose": "any"
     },
     {
-      "src": "/lianji-fitness/icons/icon-maskable-512.png",
+      "src": "/icons/icon-maskable-512.png",
       "size": [
         512,
         512
@@ -42,7 +43,7 @@
     }
   ],
   "origins": [
-    "https://mapple-sauce.github.io"
+    "http://127.0.0.1:4173"
   ],
   "ok": true,
   "consoleErrors": []

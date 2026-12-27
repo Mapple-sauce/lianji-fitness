@@ -6,7 +6,7 @@
 
 > 设计和范围见 [设计文档](docs/superpowers/specs/2026-12-25-fitness-app-design.md)；竞品与需求在 [competitor-analysis.md](competitor-analysis.md)、[request.md](request.md)。
 
-## 当前功能（v5）
+## 当前功能（v6）
 
 - **月历为主（v4）**：打开日历页先看到完整月历（不是周视图），6 行 × 7 列显示整月；点任意过去/今天的日期查看、补记、编辑、删除；同一天可多条记录
 - **日历标记**：月历显示训练日与当天部位（`胸/背/肩/臂/腿/臀/腹/氧/全`），空心圈是计划训练日；电脑宽屏下左侧月历、右侧选中日详情
@@ -22,6 +22,7 @@
 - **月度日程（v3）**：日历页底部「本月日程」展开后，按日期列出这个月的计划和已记录训练，包含部位、动作名称、目标组数/次数或实际成绩；点日期回到当天详情
 - **计划可编辑（v3）**：内置计划详情新增「复制并编辑这份计划」；复制出的自定义计划可改计划名、训练日名、动作、组数和次数范围，再设为当前计划
 - **动作改名（v3）**：训练编辑页每个动作旁「改名」可改这次训练显示的动作名字（≤40 字）；改名只影响该次记录的展示，不影响动作历史、统计和 1RM 计算
+- **动作图解（v6）**：训练编辑页点动作旁的「动作图解」可查看 58 个常用动作的示意图（88 张，来自 wger.de 开放动作库，CC BY-SA 3.0 / 4.0）；同时显示动作步骤、呼吸节奏、常见错误、注意事项和图片许可来源，图片已打包离线缓存
 - **本地数据**：无登录；导出/导入 JSON 备份；可清空
 - **PWA**：可安装到 Android 主屏幕，断网可用；应用图标、离线缓存
 - **其他**：可跳过引导、随时修改个人情况、无广告、无付费墙
@@ -66,7 +67,7 @@ npm install
 npm run dev        # 开发预览：http://127.0.0.1:5173，或手机访问 http://<电脑局域网 IP>:5173
 npm run build      # tsc --noEmit && vite build，输出 dist/
 npm run preview    # 生产构建预览：http://127.0.0.1:4173，或手机访问 http://<电脑局域网 IP>:4173
-npm test           # vitest：110 个纯逻辑单元测试
+npm test           # vitest：113 个纯逻辑单元测试
 ```
 
 `dist/` 是纯静态文件：`index.html`、JS/CSS、字体、`manifest.webmanifest`、`sw.js`、图标。任何 HTTPS 静态托管都可以直接用。
@@ -103,7 +104,7 @@ Chrome 调试步骤：
 
 ## 测试与验证
 
-- `npm test`：日期/统计/建议/存储校验/训练草稿/自定义计划/进展计算/动作改名/新增动作库/休息设置等 110 个单元测试（14 个测试文件）
+- `npm test`：日期/统计/建议/存储校验/训练草稿/自定义计划/进展计算/动作改名/新增动作库/休息设置/动作图解数据等 113 个单元测试（15 个测试文件）
 - 浏览器端验证脚本（需要 Python + Playwright + Chromium，需要先启动 dev / preview 服务）：
   - `scripts/e2e_flow.py` — 手机视口完整流程：欢迎 → 问卷 → 推荐 → 选训练日 → 计划 → 训练记录 → 仅部位记录 → 统计 → 计划进度 → 计划详情 → 我的 → 导出/错误导入/有效导入 → 刷新 → 清空
   - `scripts/e2e_secondary.py` — 跳过引导、个人情况驱动推荐、计划对话框/取消、动作搜索添加、复制上次、删除、未来日期只读、刷新
@@ -113,6 +114,7 @@ Chrome 调试步骤：
   - `scripts/e2e_v3.py` — 两套三分化计划、复制并编辑内置计划、月度日程、改名/改组数后保存、刷新持久化
   - `scripts/e2e_v4.py` — 月历优先布局与首屏完整月历、点日期→选胸→筛选动作→坐姿推胸 30kg×4 组保存、桌面宽屏双栏月历
   - `scripts/e2e_v5.py` — 「我的」设置组间休息（±15、快捷值、立即保存）、训练页按 120 秒倒计时、+30、结束、刷新后设置保留
+  - `scripts/e2e_v6.py` — 打开动作图解弹窗：2 张本地图片、动作步骤、呼吸、常见错误、CC 许可与 wger 来源；单图模式
   - 测试产物：`screenshots/*.png`、`screenshots/*-report.json`、`artifacts/`
 - 手工检查过 390×844 手机视口无横向滚动；360px 宽也做了 CSS 调整。完整检查见 [验收记录](docs/verification.md)。
 
@@ -133,7 +135,7 @@ src/
 public/
   icons/icon-192.png  icon-512.png  icon-maskable-512.png  favicon.svg
 scripts/
-  generate_icons.py  e2e_flow.py  e2e_secondary.py  e2e_pwa.py  e2e_corrupt.py  e2e_v2.py  e2e_v3.py  e2e_v4.py  e2e_v5.py
+  generate_icons.py  e2e_flow.py  e2e_secondary.py  e2e_pwa.py  e2e_corrupt.py  e2e_v2.py  e2e_v3.py  e2e_v4.py  e2e_v5.py  e2e_v6.py
 ```
 
 ## 数据说明
