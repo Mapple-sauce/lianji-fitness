@@ -25,6 +25,7 @@
 - **动作图解（v6）**：训练编辑页点动作旁的「动作图解」可查看 58 个常用动作的示意图（88 张，来自 wger.de 开放动作库，CC BY-SA 3.0 / 4.0）；同时显示动作步骤、呼吸节奏、常见错误、注意事项和图片许可来源，图片已打包离线缓存
 - **本地数据**：无登录；导出/导入 JSON 备份；可清空
 - **PWA**：可安装到 Android 主屏幕，断网可用；应用图标、离线缓存
+- **图标**：橙色「练」字圆章，外围白色背景；图标文件名带 `-white` 后缀，更新安装后会自动拉取新版图标
 - **其他**：可跳过引导、随时修改个人情况、无广告、无付费墙
 
 ### 还没做的功能
@@ -133,7 +134,7 @@ src/
   components/  screens/  styles.css
   App.tsx  main.tsx
 public/
-  icons/icon-192.png  icon-512.png  icon-maskable-512.png  favicon.svg
+  icons/icon-192-white.png  icon-512-white.png  icon-maskable-512-white.png  favicon-white.svg
 scripts/
   generate_icons.py  e2e_flow.py  e2e_secondary.py  e2e_pwa.py  e2e_corrupt.py  e2e_v2.py  e2e_v3.py  e2e_v4.py  e2e_v5.py  e2e_v6.py
 ```

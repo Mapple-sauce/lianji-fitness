@@ -20,7 +20,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'],
+      includeAssets: ['favicon-white.svg', 'icons/icon-192-white.png', 'icons/icon-512-white.png', 'icons/icon-maskable-512-white.png'],
       manifest: {
         name: '练记 — 健身记录',
         short_name: '练记',
@@ -33,9 +33,9 @@ export default defineConfig({
         theme_color: '#F4EFE4',
         background_color: '#F4EFE4',
         icons: [
-          { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
-          { src: `${base}icons/icon-512.png`, sizes: '512x512', type: 'image/png' },
-          { src: `${base}icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: `${base}icons/icon-192-white.png`, sizes: '192x192', type: 'image/png' },
+          { src: `${base}icons/icon-512-white.png`, sizes: '512x512', type: 'image/png' },
+          { src: `${base}icons/icon-maskable-512-white.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {

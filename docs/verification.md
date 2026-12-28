@@ -39,6 +39,7 @@
 - 线上地址、`manifest.webmanifest`、`registerSW.js`、`sw.js` 均返回 HTTP 200
 - 用线上地址重跑 `scripts/e2e_pwa.py`：通过；Service Worker 控制、manifest 3 个图标、断网重新加载、离线切换统计均正常
 - 部署 base path：`/lianji-fitness/`；本地仍使用 `/`；由 `LIANJI_BASE` 环境变量控制
+- 2026-12-28 图标更新：橙色圆章外围由深绿色改为纯白，重新生成 `icon-*-white.png`（192/512/maskable）和 `favicon-white.svg`；manifest 与 HTML 引用改为新文件名以绕过旧图缓存。Pillow 检查四角与上边中点像素均为 `(255,255,255,255)`；`e2e_pwa.py` 重新通过（每个图标尺寸/用途断言正常、离线无 console error）。本次只改静态图标，不读写训练数据的 `localStorage` 结构
 
 ## v5 追加验证（2026-12-27）
 

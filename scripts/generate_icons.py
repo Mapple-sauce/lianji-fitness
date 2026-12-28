@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "icons"
 OUT.mkdir(parents=True, exist_ok=True)
 
-INK = (28, 42, 34, 255)
 ORANGE = (224, 89, 47, 255)
 CREAM = (255, 247, 233, 255)
 LIME = (206, 217, 120, 255)
+WHITE = (255, 255, 255, 255)
 
 FONT_CANDIDATES = [
     Path("C:/Windows/Fonts/STZHONGS.TTF"),
@@ -32,15 +32,9 @@ def find_font_path() -> Path:
 
 def draw_icon(size: int, *, maskable: bool = False) -> Image.Image:
     scale = 4
-    canvas = Image.new("RGBA", (size * scale, size * scale), INK)
+    # The area around the orange seal is plain white (launcher maskable-safe).
+    canvas = Image.new("RGBA", (size * scale, size * scale), WHITE)
     draw = ImageDraw.Draw(canvas)
-
-    # Paper grain: a very quiet dot grid, drawn as tiny consistent points.
-    dot = (255, 245, 230, 16)
-    step = max(1, size // 14) * scale
-    for y in range(0, size * scale, step):
-        for x in range(0, size * scale, step):
-            draw.ellipse((x, y, x + scale, y + scale), fill=dot)
 
     center = size * scale / 2
     radius = size * scale * (0.315 if maskable else 0.355)
@@ -79,9 +73,9 @@ def draw_icon(size: int, *, maskable: bool = False) -> Image.Image:
 
 
 def main() -> None:
-    draw_icon(192).save(OUT / "icon-192.png")
-    draw_icon(512).save(OUT / "icon-512.png")
-    draw_icon(512, maskable=True).save(OUT / "icon-maskable-512.png")
+    draw_icon(192).save(OUT / "icon-192-white.png")
+    draw_icon(512).save(OUT / "icon-512-white.png")
+    draw_icon(512, maskable=True).save(OUT / "icon-maskable-512-white.png")
     print("icons written to", OUT)
 
 

@@ -11,7 +11,7 @@
   "controller": true,
   "icons": [
     {
-      "src": "/lianji-fitness/icons/icon-192.png",
+      "src": "/icons/icon-192-white.png",
       "size": [
         192,
         192
@@ -19,7 +19,7 @@
       "purpose": "any"
     },
     {
-      "src": "/lianji-fitness/icons/icon-512.png",
+      "src": "/icons/icon-512-white.png",
       "size": [
         512,
         512
@@ -27,7 +27,7 @@
       "purpose": "any"
     },
     {
-      "src": "/lianji-fitness/icons/icon-maskable-512.png",
+      "src": "/icons/icon-maskable-512-white.png",
       "size": [
         512,
         512
@@ -43,7 +43,7 @@
     }
   ],
   "origins": [
-    "https://mapple-sauce.github.io"
+    "http://127.0.0.1:4173"
   ],
   "ok": true,
   "consoleErrors": []
