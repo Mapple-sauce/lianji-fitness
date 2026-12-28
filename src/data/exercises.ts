@@ -30,10 +30,11 @@ export const EXERCISES: Exercise[] = [
   // 肩
   { id: 'overhead-press', name: '杠铃肩上推举', primaryBodyPart: 'shoulders', equipment: 'barbell', cue: '核心收紧，杠铃从锁骨上方推到头顶。' },
   { id: 'dumbbell-shoulder-press', name: '哑铃肩推', primaryBodyPart: 'shoulders', equipment: 'dumbbell', cue: '手肘略向前，哑铃从耳侧向上推。' },
-  { id: 'lateral-raise', name: '哑铃侧平举', primaryBodyPart: 'shoulders', equipment: 'dumbbell', cue: '手臂微屈，肘部略低于手，平举到肩高。' },
+  { id: 'lateral-raise', name: '哑铃侧平举', primaryBodyPart: 'shoulders', equipment: 'dumbbell', cue: '手臂微屈，肘部略低于手，平举到肩高。', aliases: ['肩外展', '侧举'] },
   { id: 'rear-delt-fly', name: '俯身反向飞鸟', primaryBodyPart: 'shoulders', equipment: 'dumbbell', cue: '俯身挺胸，双臂向两侧打开。' },
   { id: 'pike-push-up', name: '折刀俯卧撑', primaryBodyPart: 'shoulders', equipment: 'bodyweight', cue: '臀部抬高成倒 V 形，头顶向地面下落。' },
   { id: 'machine-shoulder-press', name: '器械肩推', primaryBodyPart: 'shoulders', equipment: 'machine', cue: '背部贴稳靠垫，沿轨道向上推。' },
+  { id: 'shoulder-external-rotation', name: '绳索肩外旋', primaryBodyPart: 'shoulders', equipment: 'machine', cue: '上臂贴住身体，屈肘约 90°；前臂绕肘向外旋转，肩胛保持下沉。', aliases: ['肩外旋', '肩外扩', '外旋'] },
   { id: 'dumbbell-front-raise', name: '哑铃前平举', primaryBodyPart: 'shoulders', equipment: 'dumbbell', cue: '双手持哑铃在身前，手肘微屈，平举到肩高后控制下放。' },
   { id: 'cable-lateral-raise', name: '绳索侧平举', primaryBodyPart: 'shoulders', equipment: 'machine', cue: '侧身站立，肘部微屈固定，手臂沿身体侧面抬到肩高。' },
   { id: 'reverse-pec-deck', name: '反向蝴蝶机', primaryBodyPart: 'shoulders', equipment: 'machine', cue: '面朝靠垫，手握把手，用肩后束把双臂向两侧打开。' },

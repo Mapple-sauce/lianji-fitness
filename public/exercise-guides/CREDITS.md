@@ -62,6 +62,7 @@
 | `ab-wheel` | 健腹轮 | [1573](https://wger.de/en/exercise/1573/view/) | wger.de 社区 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `jumping-jacks` | 开合跳 | [320](https://wger.de/en/exercise/320/view/) | wger.de 社区 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `kettlebell-swing` | 壶铃摆荡 | [960](https://wger.de/en/exercise/960/view/) | wger.de 社区 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `shoulder-external-rotation` | 绳索肩外旋 | [142](https://wger.de/en/exercise/142/view/) | gustavo5 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 图片和其改编版本按上述 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 或 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可提供。动作步骤说明为本应用依据公开健身指导整理的通用提示，不替代专业教练或医疗建议。
 

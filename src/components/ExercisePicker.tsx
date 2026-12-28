@@ -24,7 +24,10 @@ export function ExercisePicker({
     const needle = query.trim().toLowerCase()
     return EXERCISES.filter((exercise) => {
       if (filter !== 'all' && exercise.primaryBodyPart !== filter) return false
-      if (needle && !exercise.name.toLowerCase().includes(needle)) return false
+      if (needle) {
+        const searchable = [exercise.name, ...(exercise.aliases ?? [])].join(' ').toLowerCase()
+        if (!searchable.includes(needle)) return false
+      }
       return true
     })
   }, [filter, query])

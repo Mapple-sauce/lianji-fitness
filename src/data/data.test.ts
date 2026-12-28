@@ -64,6 +64,15 @@ describe('exercise library', () => {
       expect(EXERCISES.filter((exercise) => exercise.primaryBodyPart === part).length, part).toBeGreaterThanOrEqual(9)
     }
   })
+
+  it('adds shoulder external rotation and searchable colloquial names', () => {
+    expect(EXERCISE_BY_ID['shoulder-external-rotation']).toMatchObject({
+      name: '绳索肩外旋',
+      primaryBodyPart: 'shoulders',
+    })
+    expect(EXERCISE_BY_ID['shoulder-external-rotation'].aliases).toContain('肩外扩')
+    expect(EXERCISE_BY_ID['lateral-raise'].aliases).toContain('肩外展')
+  })
 })
 
 describe('plan templates', () => {

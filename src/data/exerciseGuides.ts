@@ -543,6 +543,16 @@ const GUIDE_TEXT: Record<string, GuideText> = {
     breathing: '回摆时吸气，伸髋发力时呼气。',
     mistakes: ['用手臂向上抬；做成深蹲；塌腰。'],
   },
+  'shoulder-external-rotation': {
+    steps: [
+      '侧对滑轮站立，滑轮调到腰部附近，握住把手并让肘部贴紧身体，屈肘约 90°。',
+      '前臂绕肘向外旋转，在舒适范围内转到最外侧，上臂保持贴住身体。',
+      '顶端停一下，再慢慢回到起始位置，完成后换边。',
+    ],
+    breathing: '向外旋转时呼气，返回时吸气。',
+    mistakes: ['肘部离开身体或耸肩；用腰和手腕发力甩动。'],
+    note: '图片为绳索版本，弹力带也能做；肩袖训练宜用轻重量，动作慢而稳。',
+  },
 }
 
 export function getExerciseGuide(exerciseId: string): ExerciseGuide | undefined {

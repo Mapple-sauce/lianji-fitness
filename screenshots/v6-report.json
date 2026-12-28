@@ -4,7 +4,9 @@
     "screenshot: 90-v6-exercise-guide",
     "guide modal shows two local images, cue, three steps, breathing, mistakes and CC credit",
     "screenshot: 91-v6-exercise-guide-source",
-    "single-image guide and close button work too"
+    "single-image guide and close button work too",
+    "screenshot: 92-v6-shoulder-external-rotation",
+    "searching 肩外扩 finds 绳索肩外旋; its guide image and details load"
   ],
   "ok": true,
   "errors": []

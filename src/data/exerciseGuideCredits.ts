@@ -473,4 +473,12 @@ export const EXERCISE_GUIDE_CREDITS: Record<string, ExerciseGuideCredit> = {
     sourceUrl: "https://wger.de/en/exercise/960/view/",
     imageCount: 1,
   },
+  'shoulder-external-rotation': {
+    wgerExerciseId: 142,
+    author: "gustavo5",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    sourceUrl: "https://wger.de/en/exercise/142/view/",
+    imageCount: 1,
+  },
 }

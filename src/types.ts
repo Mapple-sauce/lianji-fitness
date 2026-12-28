@@ -76,6 +76,8 @@ export interface Exercise {
   primaryBodyPart: BodyPart
   equipment: ExerciseEquipment
   cue: string
+  /** Extra search terms (colloquial names, anatomy terms, etc.). */
+  aliases?: string[]
 }
 
 export interface PlanExercise {

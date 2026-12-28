@@ -9,7 +9,7 @@ const publicDir = fileURLToPath(new URL('../../public/', import.meta.url))
 
 describe('exercise image guides', () => {
   it('has a guide for a broad set of known exercises', () => {
-    expect(Object.keys(EXERCISE_GUIDE_CREDITS).length).toBe(58)
+    expect(Object.keys(EXERCISE_GUIDE_CREDITS).length).toBe(59)
     expect(getExerciseGuide('barbell-bench-press')?.steps.length).toBeGreaterThanOrEqual(3)
     expect(getExerciseGuide('machine-chest-press')?.images).toEqual(['exercise-guides/machine-chest-press-1.webp'])
     expect(getExerciseGuide('not-an-exercise')).toBeUndefined()
@@ -37,7 +37,7 @@ describe('exercise image guides', () => {
         expect(existsSync(publicDir + image), image).toBe(true)
       }
     }
-    expect(referencedImages.size).toBe(88)
+    expect(referencedImages.size).toBe(89)
     expect(existsSync(`${publicDir}exercise-guides/CREDITS.md`)).toBe(true)
   })
 

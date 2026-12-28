@@ -8,7 +8,7 @@
 
 - 从公开的开放式健身数据库 **[wger.de](https://wger.de/)** 查找动作插图/照片；通过 `https://wger.de/api/v2/exerciseimage/` 和 `exerciseinfo/` 核对动作名称与图片。
 - 只选择明确标为 **CC BY-SA 3.0**（Everkinetic 线稿）或 **CC BY-SA 4.0**（wger 社区上传）的图片；不使用版权状态不明的图。
-- 共选 **58 个常用动作、88 张图**（部分动作显示起始/结束 2 张图）；覆盖胸、背、肩、腿、臀、手臂、腹、有氧/全身。其余 10 个动作（如死虫式、登山跑、波比跳等）暂无合适开放图片，本次先不显示图解按钮。
+- 共选 **59 个常用动作、89 张图**（部分动作显示起始/结束 2 张图）；覆盖胸、背、肩、腿、臀、手臂、腹、有氧/全身。后续补充「绳索肩外旋」（wger exercise 142，gustavo5，CC BY-SA 4.0），别名「肩外扩」；其余暂无合适开放图片的动作本次先不显示图解按钮。
 - 图片下载原件后等比缩小（最长边 ≤1000px）并转 WebP（质量 86）；总大小约 2.87 MB。转换属于对原图的改编，仍遵守相同的 CC BY-SA 许可。
 - 每张图保存了 wger 图片 id、wger 练习 id、作者、许可、原始 URL；汇总在 [CREDITS.md](../../../public/exercise-guides/CREDITS.md)，应用弹窗底部也显示作者/许可/来源链接。
 
@@ -36,6 +36,7 @@
 
 - `src/data/exerciseGuideCredits.ts`：从 wger 元数据生成的每个动作来源/许可映射
 - `src/data/exerciseGuides.ts`：手动整理的步骤/呼吸/错误/备注，`getExerciseGuide(exerciseId)` 返回含图片路径和 credit 的 guide
-- 单测：58 个 credit 均有 guide 文本与本地 WebP；113 个测试 / 15 文件
+- `Exercise` 新增可选 `aliases`，动作搜索会同时匹配名称和别名；哑铃侧平举别名「肩外展」，绳索肩外旋别名「肩外扩 / 肩外旋 / 外旋」
+- 单测：59 个 credit 均有 guide 文本与本地 WebP；114 个测试 / 15 文件
 - E2E：`scripts/e2e_v6.py` 打开杠铃卧推图解（2 图、3 步、信用链接），打开坐姿推胸单图，关闭返回；`e2e_pwa.py` 验证离线 fetch 图解 WebP
 - 截图：`screenshots/90-v6-exercise-guide.png`、`screenshots/91-v6-exercise-guide-source.png`

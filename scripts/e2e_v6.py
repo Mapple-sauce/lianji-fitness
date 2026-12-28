@@ -1,5 +1,6 @@
 """V6 flow: open the illustrated exercise guide from the workout editor, verify images/steps/credit."""
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -123,6 +124,31 @@ def main():
             sheet.get_by_role("button", name="关闭").click()
             expect(sheet).to_have_count(0)
             log("single-image guide and close button work too")
+
+            # Search by the colloquial name "肩外扩" finds the new shoulder external rotation exercise.
+            page.locator(".add-exercise-btn").click()
+            picker = page.locator(".exercise-picker-sheet")
+            expect(picker).to_be_visible()
+            picker.locator(".filter-chip").filter(has_text=re.compile("^全部$")).click()
+            page.get_by_label("搜索动作").fill("肩外扩")
+            expect(picker).to_contain_text("绳索肩外旋")
+            page.get_by_role("button", name="添加绳索肩外旋").click()
+            expect(picker).to_have_count(0)
+            expect(page.locator(".exercise-card").last).to_contain_text("绳索肩外旋")
+            page.get_by_role("button", name="查看绳索肩外旋的动作图解", exact=True).click()
+            sheet = page.locator(".guide-sheet")
+            expect(sheet).to_be_visible()
+            expect(sheet).to_contain_text("肩外旋")
+            expect(sheet).to_contain_text("屈肘约 90°")
+            expect(sheet).to_contain_text("弹力带也能做")
+            assert sheet.locator(".guide-images.is-single img").count() == 1
+            page.wait_for_function(
+                "() => [...document.querySelectorAll('.guide-sheet .guide-images img')].every(i => i.complete && i.naturalWidth > 0)"
+            )
+            shot(page, "92-v6-shoulder-external-rotation")
+            sheet.get_by_role("button", name="关闭").click()
+            expect(sheet).to_have_count(0)
+            log("searching 肩外扩 finds 绳索肩外旋; its guide image and details load")
             page.get_by_role("button", name="返回").click()
             expect(page.locator(".editor-screen")).to_have_count(0)
 
